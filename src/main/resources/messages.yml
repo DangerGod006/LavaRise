@@ -1,0 +1,528 @@
+# ╔═══════════════════════════════════════════════════════════════════════════╗
+# ║                        DG_LavaRise Messages                               ║
+# ║                           Version: 2.0.0                                  ║
+# ╠═══════════════════════════════════════════════════════════════════════════╣
+# ║  Supports:                                                                ║
+# ║  • MiniMessage format (gradients, hover, click)                           ║
+# ║  • HEX colors: <#RRGGBB>                                                  ║
+# ║  • Gradients: <gradient:#HEX:#HEX>text</gradient>                         ║
+# ║  • Small font characters for clean look                                   ║
+# ╚═══════════════════════════════════════════════════════════════════════════╝
+
+
+# ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+# ┃                          PLUGIN PREFIX                                    ┃
+# ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+# Default prefix (orange-gold gradient)
+prefix: "<b><gradient:#FF6B35:#FF8C42:#FFD700>ᴛᴏᴜʀɴᴀᴍᴇɴᴛ</gradient></b><dark_gray> ┃ </dark_gray>"
+
+# Green prefix (used for positive/success messages)
+prefix-green: "<b><gradient:#55FF55:#29FF06:#00CC00>ᴛᴏᴜʀɴᴀᴍᴇɴᴛ</gradient></b><dark_gray> ┃ </dark_gray>"
+
+# Red prefix (used for error/negative messages)
+prefix-red: "<b><gradient:#FF4444:#FF0000:#CC0000>ᴛᴏᴜʀɴᴀᴍᴇɴᴛ</gradient></b><dark_gray> ┃ </dark_gray>"
+
+# ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+# ┃                            WAND MESSAGES                                  ┃
+# ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+wand-given: "{prefix}<gradient:#AAAAAA:#CCCCCC>ʏᴏᴜ ʀᴇᴄᴇɪᴠᴇᴅ ᴛʜᴇ</gradient> <b><gradient:#FF6B35:#FFD700>ᴀʀᴇɴᴀ ᴡᴀɴᴅ</gradient></b><gradient:#AAAAAA:#CCCCCC>! ʟᴇꜰᴛ-ᴄʟɪᴄᴋ=ᴘᴏꜱ1, ʀɪɢʜᴛ-ᴄʟɪᴄᴋ=ᴘᴏꜱ2</gradient>"
+pos1-set: "{prefix}<gradient:#55FF55:#29FF06>✔ ꜰɪʀꜱᴛ ᴄᴏʀɴᴇʀ ꜱᴇᴛ!</gradient> <gradient:#AAAAAA:#CCCCCC>({x}, {y}, {z})</gradient>"
+pos2-set: "{prefix}<gradient:#55FF55:#29FF06>✔ ꜱᴇᴄᴏɴᴅ ᴄᴏʀɴᴇʀ ꜱᴇᴛ!</gradient> <gradient:#AAAAAA:#CCCCCC>({x}, {y}, {z})</gradient>"
+
+
+# ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+# ┃                          COUNTDOWN MESSAGES                               ┃
+# ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+# Main countdown title shown on screen
+countdown-title: "<b><gradient:#FF4400:#FF6600:#FFD700>{seconds}</gradient></b>"
+
+# Subtitle under the countdown number
+countdown-subtitle: "<gradient:#FF8800:#FFAA00:#FFD700>🌋 ʟᴀᴠᴀ ʀɪꜱᴇ ꜱᴛᴀʀᴛɪɴɢ ꜱᴏᴏɴ...</gradient>"
+
+# Actionbar shown during countdown
+countdown-actionbar: "<b><gradient:#FF4400:#FF6600:#FFD700>⚡ ʟᴀᴠᴀ ʀɪꜱᴇꜱ ɪɴ {seconds}ꜱ ⚡</gradient></b>"
+
+# Title shown when countdown hits 0
+countdown-final-title: "<b><gradient:#FF0000:#FF4400:#FF8800:#FFD700>🌋 ʟᴀᴠᴀ ʀɪꜱɪɴɢ!</gradient></b>"
+
+# Subtitle when countdown hits 0
+countdown-final-subtitle: "<gradient:#FF6600:#FF8800:#FFAA00>ꜱᴜʀᴠɪᴠᴇ ᴏʀ ʙᴜʀɴ!</gradient>"
+
+# Broadcast when countdown is cancelled
+countdown-cancelled: "{prefix-red}<gradient:#FF4444:#FF0000>ᴄᴏᴜɴᴛᴅᴏᴡɴ ʜᴀꜱ ʙᴇᴇɴ ᴄᴀɴᴄᴇʟʟᴇᴅ!</gradient>"
+
+# Error when countdown is already running
+countdown-already-running: "{prefix-red}<gradient:#FF4444:#FF0000>ᴀ ᴄᴏᴜɴᴛᴅᴏᴡɴ ɪꜱ ᴀʟʀᴇᴀᴅʏ ɪɴ ᴘʀᴏɢʀᴇꜱꜱ!</gradient>"
+
+# Warning at 15 seconds
+countdown-15s: "<b><gradient:#FF6600:#FFD700:#FFF176>⚡ 15 ꜱᴇᴄᴏɴᴅꜱ ʀᴇᴍᴀɪɴɪɴɢ!</gradient></b>"
+
+# Warning at 5 seconds
+countdown-5s: "<b><gradient:#FF0000:#FF4400:#FF6600>🔥 ʟᴀꜱᴛ 5 ꜱᴇᴄᴏɴᴅꜱ!</gradient></b>"
+
+
+# ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+# ┃                          EVENT START MESSAGES                             ┃
+# ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+# Broadcast to all players when event starts
+event-start-broadcast: "{prefix-green}<gradient:#CCCCCC:#FFFFFF>ᴛʜᴇ</gradient> <b><gradient:#FF6B35:#FF8C42:#FFD700>ʟᴀᴠᴀ ʀɪꜱᴇ ᴛᴏᴜʀɴᴀᴍᴇɴᴛ</gradient></b> <gradient:#55FF55:#29FF06>ʜᴀꜱ ꜱᴛᴀʀᴛᴇᴅ!</gradient>"
+
+# Title shown to players when event starts
+event-start-title: "<b><gradient:#FF0000:#FF4400:#FF8800:#FFD700>ʟᴀᴠᴀ ʀɪꜱᴇ</gradient></b>"
+
+# Subtitle shown to players when event starts
+event-start-subtitle: "<gradient:#FF6600:#FF8800:#FFAA00>ꜱᴜʀᴠɪᴠᴇ ᴛʜᴇ ɪɴꜰᴇʀɴᴏ!</gradient>"
+
+
+# ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+# ┃                         FORCE START MESSAGES                              ┃
+# ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+# Broadcast when admin force starts the event
+force-start-broadcast: "{prefix}<b><gradient:#FF6600:#FFD700:#FFF176>⚡ ᴄᴏᴜɴᴛᴅᴏᴡɴ ꜱᴋɪᴘᴘᴇᴅ ʙʏ ᴀᴅᴍɪɴ!</gradient></b>"
+
+# Subtitle shown during force start
+force-start-subtitle: "<gradient:#FFAA00:#FFD700:#FFF176>🚀 ᴀᴅᴍɪɴ ꜰᴏʀᴄᴇᴅ ᴀ ꜰᴀꜱᴛ ꜱᴛᴀʀᴛ!</gradient>"
+
+# Message about new short countdown time
+force-start-time: "<gradient:#AAAAAA:#CCCCCC>⏰ ɴᴇᴡ ᴄᴏᴜɴᴛᴅᴏᴡɴ:</gradient> <b><gradient:#FF0000:#FF6600>5 ꜱᴇᴄᴏɴᴅꜱ</gradient></b>"
+
+
+# ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+# ┃                          EVENT STOP MESSAGES                              ┃
+# ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+# Broadcast when event ends
+event-stop-broadcast: "{prefix}<b><gradient:#FF6600:#FF4400:#FF0000>🏁 ᴛᴏᴜʀɴᴀᴍᴇɴᴛ ᴇɴᴅᴇᴅ!</gradient></b>"
+
+# Title shown to all players when event ends
+event-stop-title: "<b><gradient:#FF6600:#FF4400:#FF0000>🏁 ᴛᴏᴜʀɴᴀᴍᴇɴᴛ ᴇɴᴅᴇᴅ</gradient></b>"
+
+# Subtitle shown when event ends
+event-stop-subtitle: "<gradient:#FFD700:#FFA500:#FF8C00>✨ ᴛʜᴀɴᴋ ʏᴏᴜ ᴀʟʟ & ɢɢ!</gradient>"
+
+
+# ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+# ┃                          EVENT PAUSE MESSAGES                             ┃
+# ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+# Broadcast when event is paused
+event-pause-broadcast: "{prefix}<gradient:#CCCCCC:#FFFFFF>ᴛʜᴇ ᴛᴏᴜʀɴᴀᴍᴇɴᴛ ʜᴀꜱ ʙᴇᴇɴ</gradient> <b><gradient:#FFFF55:#FFD700:#FFAA00>ᴘᴀᴜꜱᴇᴅ!</gradient></b>"
+
+# Title shown when paused
+event-pause-title: "<b><gradient:#FFFF55:#FFD700:#FFAA00>⏸ ᴘᴀᴜꜱᴇᴅ</gradient></b>"
+
+# Subtitle shown when paused
+event-pause-subtitle: "<gradient:#AAAAAA:#CCCCCC>ᴡᴀɪᴛɪɴɢ ꜰᴏʀ ʀᴇꜱᴜᴍᴇ...</gradient>"
+
+# Broadcast when tournament is fully cancelled after pause
+tournament-paused-broadcast: "{prefix-red}<b><gradient:#FF4444:#FF0000>⚠ ᴛᴏᴜʀɴᴀᴍᴇɴᴛ ʜᴀꜱ ʙᴇᴇɴ ᴄᴀɴᴄᴇʟʟᴇᴅ!</gradient></b>"
+
+# Title for cancelled tournament
+tournament-paused-title: "<b><gradient:#FF4444:#FF2222:#FF0000>⚠ ᴄᴀɴᴄᴇʟʟᴇᴅ</gradient></b>"
+
+# Subtitle for cancelled tournament
+tournament-paused-subtitle: "<gradient:#FF6600:#FF4400>ᴛᴏᴜʀɴᴀᴍᴇɴᴛ ᴡᴀꜱ ᴄᴀɴᴄᴇʟʟᴇᴅ ʙʏ ᴀᴅᴍɪɴ</gradient>"
+
+
+# ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+# ┃                         EVENT RESUME MESSAGES                             ┃
+# ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+# Broadcast when event is resumed
+event-unpause-broadcast: "{prefix-green}<gradient:#CCCCCC:#FFFFFF>ᴛʜᴇ ᴛᴏᴜʀɴᴀᴍᴇɴᴛ ʜᴀꜱ ʙᴇᴇɴ</gradient> <b><gradient:#55FF55:#29FF06:#00CC00>ʀᴇꜱᴜᴍᴇᴅ!</gradient></b>"
+
+# Title shown when resumed
+event-unpause-title: "<b><gradient:#55FF55:#29FF06:#00CC00>▶ ʀᴇꜱᴜᴍᴇᴅ</gradient></b>"
+
+# Subtitle shown when resumed
+event-unpause-subtitle: "<gradient:#AAAAAA:#CCCCCC>ʟᴀᴠᴀ ᴄᴏɴᴛɪɴᴜᴇꜱ ʀɪꜱɪɴɢ!</gradient>"
+
+
+# ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+# ┃                           SPEED MESSAGES                                  ┃
+# ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+# Broadcast when lava speed increases
+speed-broadcast: "{prefix}<gradient:#CCCCCC:#FFFFFF>ʟᴀᴠᴀ ɪꜱ ɴᴏᴡ ʀɪꜱɪɴɢ</gradient> <b><gradient:#FF0000:#FF4400:#FF6600>ꜰᴀꜱᴛᴇʀ!</gradient></b> <gradient:#AAAAAA:#CCCCCC>ꜱᴘᴇᴇᴅ:</gradient> <b><gradient:#FFD700:#FFA500>{multiplier}x</gradient></b>"
+
+# Title shown when speed changes
+speed-title: "<b><gradient:#FF0000:#FF4400:#FF6600:#FFD700>⚡ ꜱᴘᴇᴇᴅ ᴜᴘ!</gradient></b>"
+
+# Subtitle shown when speed changes
+speed-subtitle: "<gradient:#FFAA00:#FFD700>{multiplier}x ꜱᴘᴇᴇᴅ</gradient>"
+
+
+# ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+# ┃                           DEATH MESSAGES                                  ┃
+# ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+# Broadcast when a player is eliminated
+death-broadcast: "{prefix-red}<b><gradient:#FF4444:#FF0000>☠</gradient></b> <gradient:#FF6666:#FF3333>{player}</gradient> <gradient:#AAAAAA:#CCCCCC>ʜᴀꜱ ʙᴇᴇɴ ᴇʟɪᴍɪɴᴀᴛᴇᴅ!</gradient>"
+
+# Kill reward shown in actionbar
+kill-reward-actionbar: "<b><gradient:#99FF4D:#7AFF00:#55DD00>✦ ᴋɪʟʟ ʙᴏɴᴜꜱ +{amount} {symbol}</gradient></b>"
+
+
+# ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+# ┃                          WINNER MESSAGES                                  ┃
+# ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+# Broadcast when a winner is declared
+winner-broadcast: "{prefix-green}<b><gradient:#FFD700:#FFA500:#FF8C00>{player}</gradient></b> <gradient:#CCCCCC:#FFFFFF>ᴅᴏᴍɪɴᴀᴛᴇᴅ ᴀꜱ</gradient> <b><gradient:#FFD700:#FFA500>🏆 #1 ꜱᴜʀᴠɪᴠᴏʀ!</gradient></b>"
+
+# Winner title shown to all players
+winner-title: "<b><gradient:#FFD700:#FFA500:#FF8C00:#FFD700>🏆 ᴡɪɴɴᴇʀ!</gradient></b>"
+
+# Winner name shown in subtitle
+winner-subtitle: "<b><gradient:#FFFFFF:#FFE0B2>{player}</gradient></b>"
+
+
+# ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+# ┃                          TOP 3 MESSAGES                                   ┃
+# ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+# Top 3 leaderboard header
+top3-header: "{prefix-green}<b><gradient:#FFD700:#FFA500:#FF8C00>━━━ ᴛᴏᴘ 3 ᴘʟᴀʏᴇʀꜱ ━━━</gradient></b>"
+
+# First place line
+top3-first: "  <b><gradient:#FFD700:#FFA500>🥇</gradient></b> <gradient:#FFF8E1:#FFE0B2>{player}</gradient> <dark_gray>»</dark_gray> <gradient:#AAAAAA:#CCCCCC>{kills} ᴋɪʟʟꜱ</gradient> <dark_gray>»</dark_gray> <gradient:#FFD700:#FFA500>{symbol}{money}</gradient>"
+
+# Second place line
+top3-second: "  <b><gradient:#C0C0C0:#A0A0A0>🥈</gradient></b> <gradient:#EEEEEE:#CCCCCC>{player}</gradient> <dark_gray>»</dark_gray> <gradient:#AAAAAA:#CCCCCC>{kills} ᴋɪʟʟꜱ</gradient> <dark_gray>»</dark_gray> <gradient:#C0C0C0:#A0A0A0>{symbol}{money}</gradient>"
+
+# Third place line
+top3-third: "  <b><gradient:#CD7F32:#A0622A>🥉</gradient></b> <gradient:#DDCCBB:#CCBBAA>{player}</gradient> <dark_gray>»</dark_gray> <gradient:#AAAAAA:#CCCCCC>{kills} ᴋɪʟʟꜱ</gradient> <dark_gray>»</dark_gray> <gradient:#CD7F32:#A0622A>{symbol}{money}</gradient>"
+
+# First place detail line
+top3-first-detail: "  <gradient:#FFD700:#FFA500>▸ {player}</gradient> <gradient:#AAAAAA:#CCCCCC>ᴅᴏᴍɪɴᴀᴛᴇᴅ ᴛʜᴇ ᴛᴏᴜʀɴᴀᴍᴇɴᴛ ᴀꜱ #1 ᴋɪʟʟᴇʀ</gradient>"
+
+# Second place detail line
+top3-second-detail: "  <gradient:#C0C0C0:#A0A0A0>▸ {player}</gradient> <gradient:#AAAAAA:#CCCCCC>ꜱᴇᴄᴜʀᴇᴅ ꜱᴇᴄᴏɴᴅ ᴘʟᴀᴄᴇ</gradient>"
+
+# Third place detail line
+top3-third-detail: "  <gradient:#CD7F32:#A0622A>▸ {player}</gradient> <gradient:#AAAAAA:#CCCCCC>ᴇɴᴛᴇʀᴇᴅ ᴛᴏᴘ ᴛʜʀᴇᴇ</gradient>"
+
+
+# ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+# ┃                        MATCH JOIN MESSAGES                                ┃
+# ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+# Broadcast when player joins a running match
+match-player-joined: "{prefix-green}<gradient:#55FF55:#29FF06>{player}</gradient> <gradient:#AAAAAA:#CCCCCC>ᴊᴏɪɴᴇᴅ ᴛʜᴇ ᴍᴀᴛᴄʜ!</gradient> <dark_gray>[</dark_gray><gradient:#AAAAAA:#CCCCCC>ᴀʟɪᴠᴇ:</gradient> <gradient:#55FF55:#29FF06>{alive}</gradient><dark_gray>]</dark_gray>"
+
+# Message shown to player who just joined
+match-join-self: "{prefix-green}<gradient:#55FF55:#29FF06>ʏᴏᴜ ᴊᴏɪɴᴇᴅ ᴛʜᴇ ᴍᴀᴛᴄʜ!</gradient> <gradient:#AAAAAA:#CCCCCC>ꜱᴜʀᴠɪᴠᴇ ᴛʜᴇ ʀɪꜱɪɴɢ ʟᴀᴠᴀ!</gradient>"
+
+
+# ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+# ┃                           LOBBY MESSAGES                                  ┃
+# ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+# Shown when player joins the lobby
+lobby-join: "{prefix-green}<gradient:#55FF55:#29FF06>{player}</gradient> <gradient:#AAAAAA:#CCCCCC>ᴊᴏɪɴᴇᴅ ʟᴀᴠᴀʀɪꜱᴇ</gradient> <dark_gray>[</dark_gray><gradient:#55FF55:#29FF06>{current}</gradient><dark_gray>/</dark_gray><gradient:#AAAAAA:#CCCCCC>{max}</gradient><dark_gray>]</dark_gray>"
+
+# Shown when player leaves the lobby
+lobby-leave: "{prefix-red}<gradient:#FF4444:#FF0000>{player}</gradient> <gradient:#AAAAAA:#CCCCCC>ʟᴇꜰᴛ ʟᴀᴠᴀʀɪꜱᴇ</gradient> <dark_gray>[</dark_gray><gradient:#55FF55:#29FF06>{current}</gradient><dark_gray>/</dark_gray><gradient:#AAAAAA:#CCCCCC>{max}</gradient><dark_gray>]</dark_gray>"
+
+# Shown when lobby is full
+lobby-full: "{prefix-red}<gradient:#FF4444:#FF0000>ᴛʜᴇ ʟᴏʙʙʏ ɪꜱ ꜰᴜʟʟ!</gradient> <gradient:#AAAAAA:#CCCCCC>ʏᴏᴜ ʜᴀᴠᴇ ʙᴇᴇɴ ᴀᴅᴅᴇᴅ ᴀꜱ ᴀ ꜱᴘᴇᴄᴛᴀᴛᴏʀ.</gradient>"
+
+# Shown when lobby is enabled
+lobby-on: "{prefix-green}<gradient:#55FF55:#29FF06>✔ ʟᴏʙʙʏ ʜᴀꜱ ʙᴇᴇɴ ᴇɴᴀʙʟᴇᴅ!</gradient>"
+
+# Shown when lobby is disabled
+lobby-off: "{prefix-red}<gradient:#FF4444:#FF0000>✘ ʟᴏʙʙʏ ʜᴀꜱ ʙᴇᴇɴ ᴅɪꜱᴀʙʟᴇᴅ!</gradient>"
+
+# Shown while waiting for admin to start
+lobby-waiting: "{prefix}<gradient:#AAAAAA:#CCCCCC>ᴡᴀɪᴛɪɴʀ ꜰᴏʀ ᴀᴅᴍɪɴ ᴛᴏ ꜱᴛᴀʀᴛ ᴛʜᴇ ᴛᴏᴜʀɴᴀᴍᴇɴᴛ...</gradient>"
+
+# Welcome message when joining lobby
+lobby-welcome: "{prefix-green}<b><gradient:#FF6B35:#FF8C42:#FFD700>ᴡᴇʟᴄᴏᴍᴇ ᴛᴏ ʟᴀᴠᴀʀɪꜱᴇ!</gradient></b> <gradient:#AAAAAA:#CCCCCC>ᴘʀᴇᴘᴀʀᴇ ʏᴏᴜʀꜱᴇʟꜰ ꜰᴏʀ ᴛʜᴇ ᴄʜᴀʟʟᴇɴɢᴇ!</gradient>"
+
+# Lobby protection enabled message
+lobby-protection-enabled: "{prefix-green}<gradient:#55FF55:#29FF06>✔ ʟᴏʙʙʏ ᴘʀᴏᴛᴇᴄᴛɪᴏɴ ɪꜱ ᴀᴄᴛɪᴠᴇ!</gradient> <gradient:#AAAAAA:#CCCCCC>ʏᴏᴜ ᴀʀᴇ ꜱᴀꜰᴇ.</gradient>"
+
+# Shown when inventory is cleared on lobby join
+lobby-inventory-cleared: "{prefix}<gradient:#AAAAAA:#CCCCCC>ʏᴏᴜʀ ɪɴᴠᴇɴᴛᴏʀʏ ʜᴀꜱ ʙᴇᴇɴ ᴄʟᴇᴀʀᴇᴅ & ʀᴇꜱᴇᴛ.</gradient>"
+
+# Shown when damage is blocked in lobby
+lobby-damage-prevented: "{prefix}<gradient:#FFFF55:#FFD700>⚠ ᴅᴀᴍᴀɢᴇ ɪɴ ʟᴏʙʙʏ ɪꜱ ᴘʀᴇᴠᴇɴᴛᴇᴅ!</gradient>"
+
+# Shown when item pickup is disabled in lobby
+lobby-item-pickup-disabled: "{prefix}<gradient:#AAAAAA:#CCCCCC>ɪᴛᴇᴍ ᴘɪᴄᴋᴜᴘ ɪꜱ ᴅɪꜱᴀʙʟᴇᴅ ɪɴ ᴛʜᴇ ʟᴏʙʙʏ.</gradient>"
+
+
+# ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+# ┃                        SPECTATOR MESSAGES                                 ┃
+# ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+# Shown when player is added as spectator
+spectator-added: "{prefix}<gradient:#AAAAAA:#CCCCCC>{player} ʜᴀꜱ ʙᴇᴇɴ ᴀᴅᴅᴇᴅ ᴀꜱ ᴀ ꜱᴘᴇᴄᴛᴀᴛᴏʀ.</gradient>"
+
+# Shown when player is removed from spectators
+spectator-removed: "{prefix}<gradient:#AAAAAA:#CCCCCC>{player} ʜᴀꜱ ʙᴇᴇɴ ʀᴇᴍᴏᴠᴇᴅ ꜰʀᴏᴍ ꜱᴘᴇᴄᴛᴀᴛᴏʀꜱ.</gradient>"
+
+# Shown to player who is now spectating
+spectator-mode-info: "{prefix}<gradient:#AAAAAA:#CCCCCC>ʏᴏᴜ ᴀʀᴇ ɴᴏᴡ ꜱᴘᴇᴄᴛᴀᴛɪɴɢ.</gradient> <gradient:#55BBFF:#3399FF>ᴜꜱᴇ ꜱᴄʀᴏʟʟ ᴛᴏ ꜱᴡɪᴛᴄʜ ᴘʟᴀʏᴇʀꜱ.</gradient>"
+
+
+# ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+# ┃                           BAN MESSAGES                                    ┃
+# ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+# Shown when death ban mode is enabled
+ban-enabled: "{prefix-red}<gradient:#FF4444:#FF0000>☠ ᴅᴇᴀᴛʜ ʙᴀɴ ᴍᴏᴅᴇ ᴇɴᴀʙʟᴇᴅ!</gradient> <gradient:#AAAAAA:#CCCCCC>ᴇʟɪᴍɪɴᴀᴛᴇᴅ ᴘʟᴀʏᴇʀꜱ ᴡɪʟʟ ʙᴇ ᴋɪᴄᴋᴇᴅ.</gradient>"
+
+# Shown when death ban mode is disabled
+ban-disabled: "{prefix-green}<gradient:#55FF55:#29FF06>✔ ᴅᴇᴀᴛʜ ʙᴀɴ ᴍᴏᴅᴇ ᴅɪꜱᴀʙʟᴇᴅ!</gradient> <gradient:#AAAAAA:#CCCCCC>ꜱᴘᴇᴄᴛᴀᴛᴏʀ ᴍᴏᴅᴇ ᴏɴ ᴅᴇᴀᴛʜ.</gradient>"
+
+# Shown when spectators are kicked
+ban-spectators-kicked: "{prefix-red}<gradient:#FF4444:#FF0000>☠ {count} ꜱᴘᴇᴄᴛᴀᴛᴏʀ(ꜱ) ʜᴀᴠᴇ ʙᴇᴇɴ ʀᴇᴍᴏᴠᴇᴅ!</gradient>"
+
+
+# ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+# ┃                        ADMIN ACTION MESSAGES                              ┃
+# ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+# Shown when admin force eliminates a player
+player-eliminated: "{prefix-red}<gradient:#FF4444:#FF0000>☠ {player}</gradient> <gradient:#AAAAAA:#CCCCCC>ʜᴀꜱ ʙᴇᴇɴ ꜰᴏʀᴄᴇ ᴇʟɪᴍɪɴᴀᴛᴇᴅ!</gradient>"
+
+# Shown when admin declares a force winner
+force-winner: "{prefix-green}<b><gradient:#FFD700:#FFA500>{player}</gradient></b> <gradient:#AAAAAA:#CCCCCC>ʜᴀꜱ ʙᴇᴇɴ ᴅᴇᴄʟᴀʀᴇᴅ ᴛʜᴇ ᴡɪɴɴᴇʀ!</gradient>"
+
+# Shown when admin force joins a player
+force-join: "{prefix-green}<gradient:#55FF55:#29FF06>{player}</gradient> <gradient:#AAAAAA:#CCCCCC>ʜᴀꜱ ʙᴇᴇɴ ꜰᴏʀᴄᴇ ᴊᴏɪɴᴇᴅ!</gradient>"
+
+# Match start time was set by admin
+match-start-time-set: "{prefix-green}<gradient:#55FF55:#29FF06>✔ ᴍᴀᴛᴄʜ ꜱᴛᴀʀᴛ ᴄᴏᴜɴᴛᴅᴏᴡɴ ꜱᴇᴛ ᴛᴏ</gradient> <b><gradient:#FFD700:#FFA500>{time}</gradient></b><gradient:#55FF55:#29FF06>!</gradient>"
+
+# Match start time invalid format
+match-start-time-invalid: "{prefix-red}<gradient:#FF4444:#FF0000>✘ ɪɴᴠᴀʟɪᴅ ᴛɪᴍᴇ ꜰᴏʀᴍᴀᴛ!</gradient> <gradient:#AAAAAA:#CCCCCC>ᴜꜱᴇ: 30ꜱ, 1ᴍ, 2ᴍ30ꜱ, ᴇᴛᴄ. (ᴍɪɴ: {min}, ᴍᴀx: {max})</gradient>"
+
+
+# ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+# ┃                           RESET MESSAGES                                  ┃
+# ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+# Arena has been reset
+arena-reset: "{prefix-green}<gradient:#55FF55:#29FF06>✔ ᴀʀᴇɴᴀ ʜᴀꜱ ʙᴇᴇɴ ʀᴇꜱᴇᴛ ꜱᴜᴄᴄᴇꜱꜱꜰᴜʟʟʏ!</gradient>"
+
+# Leaderboard cleared
+top-cleared: "{prefix-green}<gradient:#55FF55:#29FF06>✔ ʟᴇᴀᴅᴇʀʙᴏᴀʀᴅ ʜᴀꜱ ʙᴇᴇɴ ᴄʟᴇᴀʀᴇᴅ!</gradient>"
+
+# Config reloaded
+config-reloaded: "{prefix-green}<gradient:#55FF55:#29FF06>✔ ᴄᴏɴꜰɪɢᴜʀᴀᴛɪᴏɴ ʀᴇʟᴏᴀᴅᴇᴅ!</gradient>"
+
+
+# ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+# ┃                           ERROR MESSAGES                                  ┃
+# ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+no-permission: "{prefix-red}<gradient:#FF4444:#FF0000>✘ ʏᴏᴜ ᴅᴏɴ'ᴛ ʜᴀᴠᴇ ᴘᴇʀᴍɪꜱꜱɪᴏɴ!</gradient>"
+no-arena: "{prefix-red}<gradient:#FF4444:#FF0000>✘ ɴᴏ ᴀʀᴇɴᴀ ꜱᴇᴛ ᴜᴘ!</gradient> <gradient:#AAAAAA:#CCCCCC>ᴜꜱᴇ /ʟᴀᴠᴀʀɪꜱᴇ ᴡᴀɴᴅ ꜰɪʀꜱᴛ.</gradient>"
+event-already-running: "{prefix-red}<gradient:#FF4444:#FF0000>✘ ᴀɴ ᴇᴠᴇɴᴛ ɪꜱ ᴀʟʀᴇᴀᴅʏ ʀᴜɴɴɪɴɢ!</gradient>"
+event-not-running: "{prefix-red}<gradient:#FF4444:#FF0000>✘ ɴᴏ ᴇᴠᴇɴᴛ ɪꜱ ᴄᴜʀʀᴇɴᴛʟʏ ʀᴜɴɴɪɴɢ!</gradient>"
+event-not-paused: "{prefix-red}<gradient:#FF4444:#FF0000>✘ ᴛʜᴇ ᴇᴠᴇɴᴛ ɪꜱ ɴᴏᴛ ᴘᴀᴜꜱᴇᴅ!</gradient>"
+player-not-found: "{prefix-red}<gradient:#FF4444:#FF0000>✘ ᴘʟᴀʏᴇʀ ɴᴏᴛ ꜰᴏᴜɴᴅ!</gradient>"
+invalid-time: "{prefix-red}<gradient:#FF4444:#FF0000>✘ ɪɴᴠᴀʟɪᴅ ᴛɪᴍᴇ ꜰᴏʀᴍᴀᴛ!</gradient> <gradient:#AAAAAA:#CCCCCC>ᴜꜱᴇ: 1ᴍ, 5ᴍ, 10ᴍ, 1ʜ, ᴇᴛᴄ.</gradient>"
+invalid-multiplier: "{prefix-red}<gradient:#FF4444:#FF0000>✘ ɪɴᴠᴀʟɪᴅ ᴍᴜʟᴛɪᴘʟɪᴇʀ!</gradient> <gradient:#AAAAAA:#CCCCCC>ᴜꜱᴇ: 1x ᴛᴏ 10x</gradient>"
+invalid-position: "{prefix-red}<gradient:#FF4444:#FF0000>✘ ɪɴᴠᴀʟɪᴅ ᴘᴏꜱɪᴛɪᴏɴ ɴᴜᴍʙᴇʀ!</gradient>"
+both-positions-needed: "{prefix-red}<gradient:#FF4444:#FF0000>✘ ʙᴏᴛʜ ᴘᴏꜱɪᴛɪᴏɴꜱ ᴍᴜꜱᴛ ʙᴇ ꜱᴇᴛ ꜰɪʀꜱᴛ!</gradient>"
+
+
+# ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+# ┃                           LOOT MESSAGES                                   ┃
+# ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+# Broadcast when loot is distributed
+loot-broadcast: "{prefix-green}<b><gradient:#55BBFF:#3399FF:#1177DD>📦 ʀᴀɴᴅᴏᴍ ʟᴏᴏᴛ</gradient></b> <gradient:#AAAAAA:#CCCCCC>ʜᴀꜱ ʙᴇᴇɴ ᴅɪꜱᴛʀɪʙᴜᴛᴇᴅ ᴛᴏ ᴀʟʟ ᴘʟᴀʏᴇʀꜱ!</gradient>"
+
+# Shown to player who receives loot
+loot-received: "{prefix-green}<gradient:#AAAAAA:#CCCCCC>ʏᴏᴜ ʀᴇᴄᴇɪᴠᴇᴅ</gradient> <b><gradient:#55BBFF:#3399FF>{amount}x {item}</gradient></b><gradient:#AAAAAA:#CCCCCC>!</gradient>"
+
+# Bonus loot message
+loot-bonus: "{prefix-green}<b><gradient:#FFD700:#FFA500:#FF8C00>✦ ʙᴏɴᴜꜱ!</gradient></b> <gradient:#AAAAAA:#CCCCCC>ʏᴏᴜ ʀᴇᴄᴇɪᴠᴇᴅ ᴀɴ ᴇxᴛʀᴀ ɪᴛᴇᴍ!</gradient>"
+
+# Shown when loot drops on ground (full inventory)
+loot-dropped: "{prefix-red}<gradient:#FF4444:#FF0000>⚠ ʏᴏᴜʀ {item} ᴅʀᴏᴘᴘᴇᴅ ᴏɴ ᴛʜᴇ ɢʀᴏᴜɴᴅ!</gradient> <gradient:#AAAAAA:#CCCCCC>ɪɴᴠᴇɴᴛᴏʀʏ ꜰᴜʟʟ.</gradient>"
+
+# Admin enabled loot system
+loot-enabled: "{prefix-green}<gradient:#55FF55:#29FF06>✔ ʀᴀɴᴅᴏᴍ ʟᴏᴏᴛ ꜱʏꜱᴛᴇᴍ ᴇɴᴀʙʟᴇᴅ!</gradient>"
+
+# Admin disabled loot system
+loot-disabled: "{prefix-red}<gradient:#FF4444:#FF0000>✘ ʀᴀɴᴅᴏᴍ ʟᴏᴏᴛ ꜱʏꜱᴛᴇᴍ ᴅɪꜱᴀʙʟᴇᴅ!</gradient>"
+
+
+# ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+# ┃                         BOSSBAR MESSAGES                                  ┃
+# ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+# Bossbar during countdown
+bossbar-countdown: "<b><gradient:#FF4400:#FF6600:#FFD700>🌋 ꜱᴛᴀʀᴛɪɴɢ ɪɴ {seconds}ꜱ</gradient></b>"
+
+# Bossbar while event is running
+bossbar-running: "<b><gradient:#FF0000:#FF4400:#FF6600>🔥 ʟᴀᴠᴀ ʀɪꜱᴇ ᴀᴄᴛɪᴠᴇ</gradient></b> <dark_gray>┃</dark_gray> <gradient:#FFDD44:#FFD700>⏱ {time}</gradient>"
+
+
+# ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+# ┃                        TIME WARNING MESSAGES                              ┃
+# ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+# Title shown for time warning
+time-warning-title: "<b><gradient:#FF4444:#FF0000:#CC0000>⚠ ᴡᴀʀɴɪɴɢ ⚠</gradient></b>"
+
+# Subtitle shown for time warning
+time-warning-subtitle: "<gradient:#FFDD44:#FFD700:#FFAA00>{time} ʀᴇᴍᴀɪɴɪɴɢ!</gradient>"
+
+
+# ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+# ┃                      ADVANCED HELP COMMAND SYSTEM                         ┃
+# ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+# Help menu header title
+help-menu-title: "<b><gradient:#FF6B35:#FF8C42:#FFD700>⚡ ʟᴀᴠᴀʀɪꜱᴇ ᴄᴏᴍᴍᴀɴᴅ ʜᴇʟᴘ ⚡</gradient></b>"
+
+# Help menu section header
+help-header: "<gradient:#FF6B35:#FF8C42:#FFA64D:#FFD700>━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</gradient>"
+
+# Help menu section footer
+help-footer: "<gradient:#FF6B35:#FF8C42:#FFA64D:#FFD700>━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</gradient>"
+
+# Help command title format
+help-command-title: "<b><gradient:#FFD700:#FFA500:#FF8C00>⚡ {command}</gradient></b>"
+
+# Short description line
+help-short-desc: "<dark_gray>→</dark_gray> <gradient:#CCCCCC:#FFFFFF>{description}</gradient>"
+
+# Usage section title
+help-usage-title: "<b><gradient:#55FF55:#29FF06>ᴜꜱᴀɢᴇ:</gradient></b>"
+
+# Usage line format
+help-usage: "<dark_gray>  •</dark_gray> <gradient:#AAAAAA:#CCCCCC>{usage}</gradient>"
+
+# Permission section title
+help-permission-title: "<b><gradient:#FF6B35:#FFD700>ᴘᴇʀᴍɪꜱꜱɪᴏɴ:</gradient></b>"
+
+# Permission line format
+help-permission: "<dark_gray>  •</dark_gray> <gradient:#AAAAAA:#CCCCCC>{permission}</gradient>"
+
+# Examples section title
+help-examples-title: "<b><gradient:#55BBFF:#3399FF>ᴇxᴀᴍᴘʟᴇꜱ:</gradient></b>"
+
+# Example line format
+help-example: "<dark_gray>  •</dark_gray> <gradient:#AAAAAA:#CCCCCC>{example}</gradient>"
+
+# Tips section title
+help-tips-title: "<b><gradient:#FFD700:#FFA500>💡 ᴛɪᴘꜱ:</gradient></b>"
+
+# Tip line format
+help-tip: "<dark_gray>  •</dark_gray> <gradient:#AAAAAA:#CCCCCC>{tip}</gradient>"
+
+# Hover hints
+click-to-execute: "<gradient:#AAAAAA:#CCCCCC>ᴄʟɪᴄᴋ ᴛᴏ ᴇxᴇᴄᴜᴛᴇ ᴛʜɪꜱ ᴄᴏᴍᴍᴀɴᴅ!</gradient>"
+click-for-more-info: "<gradient:#AAAAAA:#CCCCCC>ᴄʟɪᴄᴋ ꜰᴏʀ ᴍᴏʀᴇ ɪɴꜰᴏʀᴍᴀᴛɪᴏɴ!</gradient>"
+hover-hint: "<gradient:#FFD700:#FFA500>ʜᴏᴠᴇʀ ꜰᴏʀ ᴅᴇᴛᴀɪʟꜱ</gradient>"
+
+
+# ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+# ┃                        COMMAND DESCRIPTIONS                               ┃
+# ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+cmd-help:
+  name: "/lavarise help"
+  short: "ꜱʜᴏᴡ ᴛʜɪꜱ ʜᴇʟᴘ ᴍᴇɴᴜ"
+  description: "<b><gradient:#FFD700:#FFA500>ꜱʜᴏᴡ ᴀʟʟ ᴄᴏᴍᴍᴀɴᴅꜱ</gradient></b>\n<gradient:#AAAAAA:#CCCCCC>ᴠɪᴇᴡ ᴄᴏᴍᴘʟᴇᴛᴇ ʟɪꜱᴛ ᴏꜰ ᴀʟʟ ᴀᴠᴀɪʟᴀʙʟᴇ ᴄᴏᴍᴍᴀɴᴅꜱ.</gradient>"
+  usage: "/lavarise help"
+  permission: "lavarise.help"
+
+cmd-lobby:
+  name: "/lavarise lobby <on/off>"
+  short: "ᴍᴀɴᴀɢᴇ ᴛʜᴇ ʟᴏʙʙʏ"
+  description: "<b><gradient:#55FF55:#29FF06>ᴍᴀɴᴀɢᴇ ᴛᴏᴜʀɴᴀᴍᴇɴᴛ ʟᴏʙʙʏ</gradient></b>\n<gradient:#AAAAAA:#CCCCCC>ᴇɴᴀʙʟᴇ ᴏʀ ᴅɪꜱᴀʙʟᴇ ᴛʜᴇ ʟᴏʙʙʏ ᴘʜᴀꜱᴇ.</gradient>"
+  usage: "/lavarise lobby on"
+  usage2: "/lavarise lobby off"
+  permission: "lavarise.admin"
+  examples:
+    - "/lavarise lobby on - ᴇɴᴀʙʟᴇꜱ ᴛʜᴇ ᴛᴏᴜʀɴᴀᴍᴇɴᴛ ʟᴏʙʙʏ"
+    - "/lavarise lobby off - ᴅɪꜱᴀʙʟᴇꜱ ᴛʜᴇ ᴛᴏᴜʀɴᴀᴍᴇɴᴛ ʟᴏʙʙʏ"
+
+cmd-start:
+  name: "/lavarise start [time]"
+  short: "ꜱᴛᴀʀᴛ ᴛʜᴇ ᴛᴏᴜʀɴᴀᴍᴇɴᴛ"
+  description: "<b><gradient:#FF4400:#FF6600:#FFD700>⚡ ꜱᴛᴀʀᴛ ᴛᴏᴜʀɴᴀᴍᴇɴᴛ ⚡</gradient></b>\n<gradient:#AAAAAA:#CCCCCC>ʙᴇɢɪɴ ᴛʜᴇ ʟᴀᴠᴀ ʀɪꜱᴇ ᴇᴠᴇɴᴛ ᴡɪᴛʜ ᴏᴘᴛɪᴏɴᴀʟ ᴄᴏᴜɴᴛᴅᴏᴡɴ.</gradient>"
+  usage: "/lavarise start"
+  usage2: "/lavarise start 30s"
+  usage3: "/lavarise start 1m"
+  permission: "lavarise.admin"
+  examples:
+    - "/lavarise start - ꜱᴛᴀʀᴛꜱ ɪᴍᴍᴇᴅɪᴀᴛᴇʟʏ"
+    - "/lavarise start 30s - 30 ꜱᴇᴄᴏɴᴅ ᴄᴏᴜɴᴛᴅᴏᴡɴ"
+    - "/lavarise start 2m - 2 ᴍɪɴᴜᴛᴇ ᴄᴏᴜɴᴛᴅᴏᴡɴ"
+
+cmd-stop:
+  name: "/lavarise stop"
+  short: "ꜱᴛᴏᴘ ᴛʜᴇ ᴛᴏᴜʀɴᴀᴍᴇɴᴛ"
+  description: "<b><gradient:#FF4444:#FF0000>🏁 ꜱᴛᴏᴘ ᴛᴏᴜʀɴᴀᴍᴇɴᴛ 🏁</gradient></b>\n<gradient:#AAAAAA:#CCCCCC>ᴇɴᴅ ᴛʜᴇ ʟᴀᴠᴀ ʀɪꜱᴇ ᴇᴠᴇɴᴛ ɪᴍᴍᴇᴅɪᴀᴛᴇʟʏ.</gradient>"
+  usage: "/lavarise stop"
+  permission: "lavarise.admin"
+
+cmd-pause:
+  name: "/lavarise pause"
+  short: "ᴘᴀᴜꜱᴇ ᴛʜᴇ ᴛᴏᴜʀɴᴀᴍᴇɴᴛ"
+  description: "<b><gradient:#FFFF55:#FFD700>#FFD700>⏸ ᴘᴀᴜꜱᴇ ᴛᴏᴜʀɴᴀᴍᴇɴᴛ ⏸</gradient></b>\n<gradient:#AAAAAA:#CCCCCC>ᴛᴇᴍᴘᴏʀᴀʀɪʟʏ ᴘᴀᴜꜱᴇ ᴛʜᴇ ʟᴀᴠᴀ ʀɪꜱᴇ.</gradient>"
+  usage: "/lavarise pause"
+  permission: "lavarise.admin"
+
+cmd-resume:
+  name: "/lavarise resume"
+  short: "ʀᴇꜱᴜᴍᴇ ᴛʜᴇ ᴛᴏᴜʀɴᴀᴍᴇɴᴛ"
+  description: "<b><gradient:#55FF55:#29FF06>▶ ʀᴇꜱᴜᴍᴇ ᴛᴏᴜʀɴᴀᴍᴇɴᴛ ▶</gradient></b>\n<gradient:#AAAAAA:#CCCCCC>ʀᴇꜱᴜᴍᴇ ᴀ ᴘᴀᴜꜱᴇᴅ ᴛᴏᴜʀɴᴀᴍᴇɴᴛ.</gradient>"
+  usage: "/lavarise resume"
+  permission: "lavarise.admin"
+
+cmd-speed:
+  name: "/lavarise speed <multiplier>"
+  short: "ɪɴᴄʀᴇᴀꜱᴇ ʟᴀᴠᴀ ꜱᴘᴇᴇᴅ"
+  description: "<b><gradient:#FF6600:#FFD700>#FFF176>⚡ ꜱᴘᴇᴇᴅ ᴜᴘ ʟᴀᴠᴀ ⚡</gradient></b>\n<gradient:#AAAAAA:#CCCCCC>ɪɴᴄʀᴇᴀꜱᴇ ʟᴀᴠᴀ ʀɪꜱᴇ ꜱᴘᴇᴇᴅ ʙʏ ᴀ ᴍᴜʟᴛɪᴘʟɪᴇʀ.</gradient>"
+  usage: "/lavarise speed 2x"
+  usage2: "/lavarise speed 3.5x"
+  permission: "lavarise.admin"
+  examples:
+    - "/lavarise speed 1x - ɴᴏʀᴍᴀʟ ꜱᴘᴇᴇᴅ (ᴅᴇꜰᴀᴜʟᴛ)"
+    - "/lavarise speed 2x - ᴛᴡɪᴄᴇ ᴀꜱ ꜰᴀꜱᴛ"
+    - "/lavarise speed 5x - ᴇxᴛʀᴇᴍᴇ ꜱᴘᴇᴇᴅ!"
+
+cmd-leaderboard:
+  name: "/leaderboard"
+  short: "ᴠɪᴇᴡ ᴛᴏᴘ ᴘʟᴀʏᴇʀꜱ"
+  description: "<b><gradient:#FFD700:#FFA500:#FF8C00>🏆 ᴛᴏᴜʀɴᴀᴍᴇɴᴛ ʟᴇᴀᴅᴇʀʙᴏᴀʀᴅ 🏆</gradient></b>\n<gradient:#AAAAAA:#CCCCCC>ᴠɪᴇᴡ ᴛᴏᴘ 3 ᴘʟᴀʏᴇʀꜱ ʀᴀɴᴋᴇᴅ ʙʏ ᴋɪʟʟꜱ.</gradient>"
+  usage: "/leaderboard"
+  permission: "lavarise.use"
+
+cmd-wand:
+  name: "/lavarise wand"
+  short: "ɢᴇᴛ ᴀʀᴇɴᴀ ᴡᴀɴᴅ"
+  description: "<b><gradient:#FF6B35:#FFD700>🎯 ᴀʀᴇɴᴀ ᴡᴀɴᴅ 🎯</gradient></b>\n<gradient:#AAAAAA:#CCCCCC>ʀᴇᴄᴇɪᴠᴇ ᴛʜᴇ ᴀʀᴇɴᴀ ꜱᴇʟᴇᴄᴛɪᴏɴ ᴡᴀɴᴅ.</gradient>"
+  usage: "/lavarise wand"
+  permission: "lavarise.admin"
+  tips:
+    - "<b>ʟᴇꜰᴛ-ᴄʟɪᴄᴋ</b> ᴡɪᴛʜ ᴛʜᴇ ᴡᴀɴᴅ ᴛᴏ ꜱᴇᴛ ᴘᴏꜱɪᴛɪᴏɴ 1"
+    - "<b>ʀɪɢʜᴛ-ᴄʟɪᴄᴋ</b> ᴡɪᴛʜ ᴛʜᴇ ᴡᴀɴᴅ ᴛᴏ ꜱᴇᴛ ᴘᴏꜱɪᴛɪᴏɴ 2"
+    - "ʙᴏᴛʜ ᴘᴏꜱɪᴛɪᴏɴꜱ ᴀʀᴇ ʀᴇQᴜɪʀᴇᴅ ᴛᴏ ᴄʀᴇᴀᴛᴇ ᴛʜᴇ ᴀʀᴇɴᴀ"
+
+cmd-reload:
+  name: "/lavarise reload"
+  short: "ʀᴇʟᴏᴀᴅ ᴄᴏɴꜰɪɢᴜʀᴀᴛɪᴏɴ"
+  description: "<b><gradient:#55FF55:#29FF06>⟳ ʀᴇʟᴏᴀᴅ ᴄᴏɴꜰɪɢ ⟳</gradient></b>\n<gradient:#AAAAAA:#CCCCCC>ʀᴇʟᴏᴀᴅ ᴀʟʟ ᴄᴏɴꜰɪɢᴜʀᴀᴛɪᴏɴ ꜰɪʟᴇꜱ ꜱᴀꜰᴇʟʏ.</gradient>"
+  usage: "/lavarise reload"
+  permission: "lavarise.admin"
+
+
+# ╔═══════════════════════════════════════════════════════════════════════════╗
+# ║                        END OF MESSAGES.YML                                ║
+# ╚═══════════════════════════════════════════════════════════════════════════╝

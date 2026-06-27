@@ -1,0 +1,365 @@
+# ╔═══════════════════════════════════════════════════════════════════════════╗
+# ║              TAB Plugin Configuration - DG_LavaRise Design                ║
+# ║         Same Design as DG_LavaRise Scoreboard with Placeholders           ║
+# ╠═══════════════════════════════════════════════════════════════════════════╣
+# ║  HOW TO USE:                                                              ║
+# ║  1. Copy this entire file                                                 ║
+# ║  2. Go to your TAB plugin folder (plugins/TAB/)                           ║
+# ║  3. Replace the content of config.yml with this                           ║
+# ║  4. Restart your server or run /tab reload                                ║
+# ║                                                                           ║
+# ║  FEATURES ENABLED:                                                        ║
+# ║  ✓ Scoreboard (same design as DG_LavaRise)                                ║
+# ║  ✓ Tablist Name Formatting                                                ║
+# ║  ✓ Player Sorting                                                         ║
+# ║  ✓ Playerlist Objective (Ping)                                            ║
+# ║                                                                           ║
+# ║  PLACEHOLDERS USED (Requires PlaceholderAPI + DG_LavaRise):               ║
+# ║  %lavarise_player_name%        - Player name                              ║
+# ║  %lavarise_lava_y%             - Current lava level                       ║
+# ║  %lavarise_time_remaining%     - Time remaining (Xm Xs)                   ║
+# ║  %lavarise_alive_count%        - Alive players count                      ║
+# ║  %lavarise_lava_speed%         - Lava speed multiplier                    ║
+# ║  %lavarise_loot_next%          - Next loot drop time                      ║
+# ║  %lavarise_rank1_name%         - #1 killer name                           ║
+# ║  %lavarise_rank1_kills%        - #1 killer kills                          ║
+# ║  %lavarise_rank2_name%         - #2 killer name                           ║
+# ║  %lavarise_rank2_kills%        - #2 killer kills                          ║
+# ║  %lavarise_rank3_name%         - #3 killer name                           ║
+# ║  %lavarise_rank3_kills%        - #3 killer kills                          ║
+# ║  %lavarise_event_paused%       - Event paused status                      ║
+# ║                                                                           ║
+# ║  NOTE: When match is NOT started, placeholders will show:                 ║
+# ║  - Lava Level: 0                                                          ║
+# ║  - Time Remaining: 0m 0s                                                  ║
+# ║  - Alive Players: 0                                                       ║
+# ║  - Lava Speed: 1.0                                                        ║
+# ║  - Next Loot: N/A                                                         ║
+# ║  - Ranks: --- (empty)                                                     ║
+# ╚═══════════════════════════════════════════════════════════════════════════╝
+
+# https://github.com/NEZNAMY/TAB/wiki/Feature-guide:-Header-&-Footer
+header-footer:
+  enabled: true
+  designs:
+    world-test:
+      display-condition: "%world%=test"
+      header:
+        - "Test header in world 'test'"
+      footer:
+        - "Test footer in world 'test'"
+    default:
+      header:
+        - "%animation:BouncingLight%"
+        - ""
+        - "%animation:ServerName%"
+        - "<gray>Competitive Event Network</gray>"
+        - ""
+        - "<dark_gray>•</dark_gray> <gray>Online:</gray> <yellow>%online%</yellow><gray>/</gray><yellow>%server_max_players%</yellow> <dark_gray>•</dark_gray> <gray>TPS:</gray> <green>%tps%</green> <dark_gray>•</dark_gray> <gray>Uptime:</gray> <aqua>%server_uptime%</aqua>"
+        - ""
+
+      footer:
+        - ""
+        - "<dark_gray>•</dark_gray> <gray>Ping:</gray> <yellow>%ping%ms</yellow> <dark_gray>•</dark_gray> <gray>Kills:</gray> <red>%statistic_player_kills%</red> <dark_gray>"
+        - ""
+        - "%animation:Website%"
+        - "<dark_gray>•</dark_gray> <gray>Powered by</gray> <gradient:#FF416C:#FF4B2B>GB-NODES</gradient>"
+        - ""
+        - "%animation:BouncingLightReverse%"
+        - ""
+
+# https://github.com/NEZNAMY/TAB/wiki/Feature-guide:-Tablist-name-formatting
+tablist-name-formatting:
+  enabled: true
+  disable-condition: '%world%=disabledworld'
+
+# https://github.com/NEZNAMY/TAB/wiki/Feature-guide:-Nametags
+scoreboard-teams:
+  enabled: true
+  enable-collision: true
+  invisible-nametags: false
+  # https://github.com/NEZNAMY/TAB/wiki/Feature-guide:-Sorting-players-in-tablist
+  sorting-types:
+    - "GROUPS:host,dev,staff,builder,media,default"
+    - "PLACEHOLDER_A_TO_Z:%player_name%"
+  case-sensitive-sorting: true
+  can-see-friendly-invisibles: false
+  disable-condition: '%world%=disabledworld'
+
+# https://github.com/NEZNAMY/TAB/wiki/Feature-guide:-Playerlist-Objective
+playerlist-objective:
+  enabled: false
+  value: "%ping%"
+  fancy-value: "&7[&#86F517%ping%ms&7]"
+  title: "TAB" # Only visible on Bedrock Edition
+  render-type: INTEGER
+  disable-condition: '%world%=disabledworld'
+
+# https://github.com/NEZNAMY/TAB/wiki/Feature-guide:-Belowname
+belowname-objective:
+  enabled: true
+  value: "%health%"
+  fancy-value: "&#E3101A%health%"
+  fancy-value-default: "NPC"
+  title: "&#E3101A❤"
+  disable-condition: '%world%=disabledworld'
+
+# https://github.com/NEZNAMY/TAB/wiki/Feature-guide:-Spectator-fix
+prevent-spectator-effect:
+  enabled: false
+
+# https://github.com/NEZNAMY/TAB/wiki/Feature-guide:-Bossbar
+bossbar:
+  enabled: false
+  toggle-command: /bossbar
+  remember-toggle-choice: false
+  hidden-by-default: false
+  bars:
+    ServerInfo:
+      style: "PROGRESS"
+      color: "%animation:barcolors%"
+      progress: "100"
+      text: "&fDG_LavaRise - Rise or Burn!"
+
+# https://github.com/NEZNAMY/TAB/wiki/Feature-guide:-Scoreboard
+scoreboard:
+  enabled: true
+  toggle-command: /sb
+  remember-toggle-choice: false
+  hidden-by-default: false
+  delay-on-join-milliseconds: 0
+  scoreboards:
+    # Scoreboard for 1.20.3+ (supports MiniMessage gradients)
+    scoreboard-1.20.3+:
+      title: "<b><gradient:#FF6B35:#FF8C42:#FFA64D:#FFD700:#FFF176> LAVA RISE </gradient></b>"
+      display-condition: "%player-version-id%>=765"
+      lines:
+        - ""
+        - " <gradient:#FFD700:#FFA64D:#FF8C42>☀</gradient> <gradient:#FFFFFF:#FFE0B2>%player%</gradient>"
+        - "<gradient:#FF6B35:#FFA64D:#FFD700:#FFA64D:#FF6B35>━━━━━━━━━━━━━━━━━━━━━━</gradient>"
+        - ""
+        - "  <gradient:#FFCC80:#FFB74D>🌋 ʟᴀᴠᴀ ʟᴇᴠᴇʟ</gradient>  <gradient:#FF3300:#DD1100>%lavarise_lava_y%</gradient>"
+        - "  <gradient:#FFCC80:#FFB74D>⏱ ᴛɪᴍᴇ ʟᴇꜰᴛ</gradient>   <gradient:#FFEE44:#FFDD00>%lavarise_time_remaining%</gradient>"
+        - "  <gradient:#FFCC80:#FFB74D>❤ ꜱᴜʀᴠɪᴠᴏʀꜱ</gradient>  <gradient:#66FF77:#44DD55>%lavarise_alive_count%</gradient>"
+        - "  <gradient:#FFCC80:#FFB74D>⚡ ʟᴀᴠᴀ ꜱᴘᴇᴇᴅ</gradient> <gradient:#FF9922:#DD7700>%lavarise_lava_speed%x</gradient>"
+        - "  <gradient:#FFCC80:#FFB74D>📦 ɴᴇxᴛ ʟᴏᴏᴛ</gradient>  <gradient:#66CCFF:#4499DD>%lavarise_loot_next%</gradient>"
+        - ""
+        - "<gradient:#FF6B35:#FFA64D:#FFD700:#FFA64D:#FF6B35>━━━━━━━━━━━━━━━━━━━━━━</gradient>"
+        - ""
+        - "  <b><gradient:#FFD700:#FFC200>🥇</gradient></b> <gradient:#FFF8E1:#FFE0B2>%lavarise_rank1_name%</gradient> <gradient:#FFD700:#CC9900>» %lavarise_rank1_kills%☠</gradient>"
+        - "  <b><gradient:#BDBDBD:#9E9E9E>🥈</gradient></b> <gradient:#FFF8E1:#FFE0B2>%lavarise_rank2_name%</gradient> <gradient:#BDBDBD:#888888>» %lavarise_rank2_kills%☠</gradient>"
+        - "  <b><gradient:#CD7F32:#A0622A>🥉</gradient></b> <gradient:#FFF8E1:#FFE0B2>%lavarise_rank3_name%</gradient> <gradient:#CD7F32:#885518>» %lavarise_rank3_kills%☠</gradient>"
+        - ""
+        - "  <gradient:#FF6B35:#FFA64D:#FFD700:#FFF176>🗡 ʀɪꜱᴇ ᴏʀ ʙᴜʀɴ 🗡</gradient>"
+        - "%condition:lavarise_paused%"
+
+    # Scoreboard for older versions (uses legacy color codes)
+    scoreboard:
+      title: "<b><gold> LAVA RISE </gold></b>"
+      lines:
+        - " <gold>☀</gold> <white>%player%</white>"
+        - "<gradient:#FF6B35:#FFA64D:#FFD700:#FFA64D:#FF6B35>━━━━━━━━━━━━━━━━━━━━━━</gradient>"
+        - ""
+        - "  <gradient:#FFCC80:#FFB74D>🌋 ʟᴀᴠᴀ ʟᴇᴠᴇʟ</gradient>  <gradient:#FF3300:#DD1100>%lavarise_lava_y%</gradient>"
+        - "  <gradient:#FFCC80:#FFB74D>⏱ ᴛɪᴍᴇ ʟᴇꜰᴛ</gradient>   <gradient:#FFEE44:#FFDD00>%lavarise_time_remaining%</gradient>"
+        - "  <gradient:#FFCC80:#FFB74D>❤ ꜱᴜʀᴠɪᴠᴏʀꜱ</gradient>  <gradient:#66FF77:#44DD55>%lavarise_alive_count%</gradient>"
+        - "  <gradient:#FFCC80:#FFB74D>⚡ ʟᴀᴠᴀ ꜱᴘᴇᴇᴅ</gradient> <gradient:#FF9922:#DD7700>%lavarise_lava_speed%x</gradient>"
+        - "  <gradient:#FFCC80:#FFB74D>📦 ɴᴇxᴛ ʟᴏᴏᴛ</gradient>  <gradient:#66CCFF:#4499DD>%lavarise_loot_next%</gradient>"
+        - ""
+        - "<gradient:#FF6B35:#FFA64D:#FFD700:#FFA64D:#FF6B35>━━━━━━━━━━━━━━━━━━━━━━</gradient>"
+        - ""
+        - "  <b><gradient:#FFD700:#FFC200>🥇</gradient></b> <white>%lavarise_rank1_name%</white> <gradient:#FFD700:#CC9900>» %lavarise_rank1_kills%☠</gradient>"
+        - "  <b><gradient:#BDBDBD:#9E9E9E>🥈</gradient></b> <white>%lavarise_rank2_name%</white> <gradient:#BDBDBD:#888888>» %lavarise_rank2_kills%☠</gradient>"
+        - "  <b><gradient:#CD7F32:#A0622A>🥉</gradient></b> <white>%lavarise_rank3_name%</white> <gradient:#CD7F32:#885518>» %lavarise_rank3_kills%☠</gradient>"
+        - ""
+        - "  <gradient:#FF6B35:#FFA64D:#FFD700:#FFF176>🗡 ʀɪꜱᴇ ᴏʀ ʙᴜʀɴ 🗡</gradient>"
+        - "%condition:lavarise_paused%"
+
+# https://github.com/NEZNAMY/TAB/wiki/Feature-guide:-Layout
+layout:
+  enabled: false
+  direction: COLUMNS
+  default-skin: mineskin:37e93c8e12cd426cb28fce31969e0674
+  enable-remaining-players-text: true
+  remaining-players-text: '... and %s more'
+  empty-slot-ping-value: 1000
+  layouts:
+    default:
+      slot-count: 80
+      fixed-slots:
+        - '1|&3Website&f:'
+        - '2|&bdglavarise.net'
+        - '3|&8&m                       '
+        - '4|&3Name&f:'
+        - '5|&b%player%'
+        - '7|&3Rank&f:'
+        - '8|Rank: %group%'
+        - '10|&3World&f:'
+        - '11|&b%world%'
+        - '13|&3Time&f:'
+        - '14|&b%time%'
+        - '21|&3Discord&f:'
+        - '22|&bdiscord.gg/lavarise'
+        - '23|&8&m                       '
+        - '41|&3Store&f:'
+        - '42|&bshop.dglavarise.net'
+        - '43|&8&m                       '
+      groups:
+        staff:
+          display-condition: permission:tab.staff
+          slots:
+            - 24-40
+        players:
+          slots:
+            - 44-80
+
+# https://github.com/NEZNAMY/TAB/wiki/Feature-guide:-Ping-Spoof
+ping-spoof:
+  enabled: false
+  value: 0
+
+# https://github.com/NEZNAMY/TAB/wiki/Feature-guide:-Global-playerlist
+global-playerlist:
+  enabled: false
+  display-others-as-spectators: false
+  display-vanished-players-as-spectators: true
+  isolate-unlisted-servers: false
+  update-latency: false
+  spy-servers:
+    - spyserver1
+    - spyserver2
+  server-groups:
+    lobbies:
+      - lobby1
+      - lobby2
+    group2:
+      - server1
+      - server2
+
+# ╔═══════════════════════════════════════════════════════════════════════════╗
+# ║                        PLACEHOLDER CONFIGURATION                          ║
+# ╚═══════════════════════════════════════════════════════════════════════════╝
+
+placeholders:
+  date-format: "dd.MM.yyyy"
+  time-format: "[HH:mm:ss / h:mm a]"
+  time-offset: 0
+  register-tab-expansion: false
+  locale: en-US
+
+# https://github.com/NEZNAMY/TAB/wiki/Feature-guide:-Placeholder-output-replacements
+placeholder-output-replacements:
+  "%essentials_vanished%":
+    "yes": "&7| Vanished"
+    "no": ""
+
+# ╔═══════════════════════════════════════════════════════════════════════════╗
+# ║                       CONDITIONAL PLACEHOLDERS                            ║
+# ║   Shows ⏸ LavaRise PAUSED when event is paused empty otherwise            ║
+# ╚═══════════════════════════════════════════════════════════════════════════╝
+
+conditions:
+  lavarise_paused: # use it with %condition:lavarise_paused%
+    conditions:
+      - "%lavarise_event_paused%=true"
+    true: " <b><gradient:#FFD700:#FFA64D:#FF6B35>⏸ LavaRise PAUSED</gradient></b>"
+    false: ""
+
+# Refresh intervals for placeholders
+placeholder-refresh-intervals:
+  default-refresh-interval: 500
+  "%lavarise_lava_y%": 200
+  "%lavarise_time_remaining%": 200
+  "%lavarise_alive_count%": 500
+  "%lavarise_lava_speed%": 1000
+  "%lavarise_loot_next%": 1000
+  "%lavarise_rank1_name%": 2000
+  "%lavarise_rank1_kills%": 2000
+  "%lavarise_rank2_name%": 2000
+  "%lavarise_rank2_kills%": 2000
+  "%lavarise_rank3_name%": 2000
+  "%lavarise_rank3_kills%": 2000
+  "%lavarise_event_paused%": 500
+  "%player_ping%": 1000
+  "%vault_prefix%": 1000
+
+# assigning groups by permission nodes instead of taking them from permission plugin
+assign-groups-by-permissions: false
+
+# if the option above is true, all groups are taken based on permissions and the one higher in this list is used as primary
+primary-group-finding-list:
+  - Owner
+  - Admin
+  - Mod
+  - Helper
+  - default
+
+# Refresh interval (in milliseconds) of:
+# - Permission checks in conditions / sorting
+# - Group retrieving from permission plugin for sorting / per-group properties
+permission-refresh-interval: 1000
+
+# Unlocks extra console messages
+debug: false
+
+# https://github.com/NEZNAMY/TAB/wiki/MySQL
+mysql:
+  enabled: false
+  host: 127.0.0.1
+  port: 3306
+  database: tab
+  username: user
+  password: password
+  useSSL: true
+
+# https://github.com/NEZNAMY/TAB/wiki/Feature-guide:-Multi-server-support
+proxy-support:
+  enabled: true
+  channel-name-suffix: "custom"
+  # Supported types: PLUGIN, REDIS, RABBITMQ
+  type: PLUGIN
+  plugin:
+    name: RedisBungee
+  redis:
+    url: 'redis://:password@localhost:6379/0'
+  rabbitmq:
+    exchange: 'plugin'
+    url: 'amqp://guest:guest@localhost:5672/%2F'
+
+components:
+  minimessage-support: true
+  disable-shadow-for-heads: true
+
+# Internal value, do not change this
+config-version: 6
+
+########################################################################
+# BUKKIT ONLY - THE FOLLOWING SECTION IS ONLY FOR BACKEND INSTALLATION #
+########################################################################
+
+# https://github.com/NEZNAMY/TAB/wiki/Feature-guide:-Per-world-playerlist
+per-world-playerlist:
+  enabled: false
+  allow-bypass-permission: false
+  ignore-effect-in-worlds:
+    - ignoredworld
+    - build
+  shared-playerlist-world-groups:
+    lobby:
+      - lobby1
+      - lobby2
+    minigames:
+      - paintball
+      - bedwars
+
+compensate-for-packetevents-bug: false
+
+#####################################################################
+# PROXY ONLY - THE FOLLOWING SECTION IS ONLY FOR PROXY INSTALLATION #
+#####################################################################
+
+# Take permissions and groups from backend server instead of proxy
+use-bukkit-permissions-manager: false
+
+# Sometimes server might be using offline uuids in tablist instead of online
+use-online-uuid-in-tablist: true
