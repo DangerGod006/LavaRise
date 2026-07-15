@@ -1,0 +1,302 @@
+# ╔═══════════════════════════════════════════════════════════════════════════╗
+# ║                     DG_LavaRise  —  loot.yml                              ║
+# ║                  Random Loot Drop Configuration                           ║
+# ╠═══════════════════════════════════════════════════════════════════════════╣
+# ║  HOW WEIGHTS WORK:                                                        ║
+# ║  chance = weight. Higher number = drops more often.                       ║
+# ║  Example: chance 30 drops ~3x more than chance 10.                        ║
+# ║                                                                           ║
+# ║  amounts = list of possible stack sizes. One is picked randomly.          ║
+# ║  Example: amounts: [8, 16, 32] → gives 8, 16, OR 32 at random.            ║
+# ║                                                                           ║
+# ║  enchantments = list of levels, one is picked randomly per enchant.       ║
+# ║  Example: SHARPNESS: [1, 2, 3] → gives Sharpness 1, 2, or 3.              ║
+# ║                                                                           ║
+# ║  early-boost: true = also enters early-game bonus pool                    ║
+# ║  bonus-only:  true = only given as the bonus extra item                   ║
+# ╚═══════════════════════════════════════════════════════════════════════════╝
+
+# ┌─────────────────────────────────────────────────────────────────────────┐
+# │ GENERAL SETTINGS                                                        │
+# └─────────────────────────────────────────────────────────────────────────┘
+
+enabled: true
+
+# How often loot drops to all players  (e.g. 1m, 2m, 5m)
+timer: "2m"
+
+# % chance for a BONUS extra item each drop cycle (0 = never, 100 = always)
+bonus-chance: 15
+
+# Early-game boost: during first X minutes, items from early-boost pool
+# get priority with the % chance below
+early-boost-minutes: 10
+early-boost-chance: 65
+
+# ┌─────────────────────────────────────────────────────────────────────────┐
+# │ SOUNDS                                                                  │
+# └─────────────────────────────────────────────────────────────────────────┘
+
+inventory-full-sound: "ENTITY_ITEM_PICKUP"
+loot-receive-sound: "ENTITY_PLAYER_LEVELUP"
+loot-receive-sound-volume: 0.7
+loot-receive-sound-pitch: 1.5
+
+# ┌─────────────────────────────────────────────────────────────────────────┐
+# │ MESSAGES  (MiniMessage format)                                          │
+# └─────────────────────────────────────────────────────────────────────────┘
+
+loot-broadcast: "{prefix-green}<b><gradient:#55BBFF:#3399FF:#1177DD>📦 ʀᴀɴᴅᴏᴍ ʟᴏᴏᴛ</gradient></b> <gradient:#AAAAAA:#CCCCCC>ʜᴀꜱ ʙᴇᴇɴ ᴅɪꜱᴛʀɪʙᴜᴛᴇᴅ ᴛᴏ ᴀʟʟ ᴘʟᴀʏᴇʀꜱ!</gradient>"
+loot-received: "{prefix-green}<gradient:#AAAAAA:#CCCCCC>ʏᴏᴜ ʀᴇᴄᴇɪᴠᴇᴅ</gradient> <b><gradient:#55BBFF:#3399FF>{amount}x {item}</gradient></b><gradient:#AAAAAA:#CCCCCC>!</gradient>"
+loot-bonus: "{prefix-green}<b><gradient:#FFD700:#FFA500:#FF8C00>✦ ʙᴏɴᴜꜱ!</gradient></b> <gradient:#AAAAAA:#CCCCCC>ʏᴏᴜ ʀᴇᴄᴇɪᴠᴇᴅ ᴀɴ ᴇxᴛʀᴀ ɪᴛᴇᴍ!</gradient>"
+loot-dropped: "{prefix-red}<gradient:#FF4444:#FF0000>⚠ ʏᴏᴜʀ {item} ᴅʀᴏᴘᴘᴇᴅ!</gradient> <gradient:#AAAAAA:#CCCCCC>ɪɴᴠᴇɴᴛᴏʀʏ ꜰᴜʟʟ.</gradient>"
+
+# ┌─────────────────────────────────────────────────────────────────────────┐
+# │ SPEAR  (1.21.5+ only — auto-skipped on older versions)                  │
+# └─────────────────────────────────────────────────────────────────────────┘
+
+spear:
+  enabled: true
+  iron-chance: 8
+  diamond-chance: 3
+  enchant-name: "LUNGE"
+  enchant-levels: [2, 3]
+
+# ┌─────────────────────────────────────────────────────────────────────────┐
+# │ CUSTOM SPECIAL ITEMS                                                    │
+# │ state: enabled   = drops AND usable                                     │
+# │ state: loot-only = only drops, not usable via right-click               │
+# │ state: disabled  = completely off                                       │
+# └─────────────────────────────────────────────────────────────────────────┘
+
+custom-items:
+  bridge:
+    state: enabled
+    chance: 10
+    amounts: [1, 2]
+  platform:
+    state: enabled
+    chance: 7
+    amounts: [1, 2]
+  grapple:
+    state: enabled
+    chance: 8
+    amounts: [1]
+  speedboost:
+    state: enabled
+    chance: 6
+    amounts: [1, 2]
+  clutchtotem:
+    state: enabled
+    chance: 5
+    amounts: [1, 2]
+
+# ═══════════════════════════════════════════════════════════════════════════
+#  ITEM POOLS
+#  Add / remove / tweak any item below.
+#  Each item key must be a valid Minecraft material name (ALL_CAPS).
+# ═══════════════════════════════════════════════════════════════════════════
+
+# ── Basic Resources ─────────────────────────────────────────────────────────
+# Food and common materials — NERFED amounts
+basic-items:
+  OAK_LOG:
+    chance: 25
+    amounts: [8, 16, 32]
+  BREAD:
+    chance: 22
+    amounts: [8, 16, 32]
+  COOKED_PORKCHOP:
+    chance: 22
+    amounts: [8, 16, 24]
+  COBBLESTONE:
+    chance: 28
+    amounts: [32, 48, 64]
+  IRON_INGOT:
+    chance: 20
+    amounts: [8, 16, 24]
+  GOLD_INGOT:
+    chance: 8
+    amounts: [4, 8, 16]
+  DIAMOND:
+    chance: 3
+    amounts: [4, 8]
+
+# ── Block Items ─────────────────────────────────────────────────────────────
+block-items:
+  COBWEB:
+    chance: 22
+    amounts: [8, 16, 32]
+  SLIME_BLOCK:
+    chance: 15
+    amounts: [2, 4, 8]
+
+# ── Weapons ─────────────────────────────────────────────────────────────────
+# NERFED enchant levels (max Sharp 2 on iron, max Sharp 2 on diamond)
+weapon-items:
+  IRON_SWORD:
+    chance: 18
+    enchantments:
+      SHARPNESS: [1, 2]
+  DIAMOND_SWORD:
+    chance: 4
+    enchantments:
+      SHARPNESS: [1, 2]
+  IRON_AXE:
+    chance: 13
+    enchantments:
+      SHARPNESS: [1]
+      EFFICIENCY: [1, 2]
+  DIAMOND_AXE:
+    chance: 3
+    enchantments:
+      SHARPNESS: [1]
+      EFFICIENCY: [1, 2]
+  IRON_PICKAXE:
+    chance: 12
+    enchantments:
+      EFFICIENCY: [1, 2]
+
+# ── Special Weapons ─────────────────────────────────────────────────────────
+special-weapon-items:
+  STICK:
+    chance: 8
+    name: "<b><gradient:#FF6B35:#FF3333:#CC0000>ᴋɴᴏᴄᴋʙᴀᴄᴋ ꜱᴛɪᴄᴋ</gradient></b>"
+    enchantments:
+      KNOCKBACK: [2]
+    amounts: [1]
+  CROSSBOW:
+    chance: 6
+    enchantments:
+      QUICK_CHARGE: [1, 2]
+    amounts: [1]
+  MACE:
+    chance: 2
+    enchantments:
+      DENSITY: [1]
+    amounts: [1]
+
+# ── Armor ────────────────────────────────────────────────────────────────────
+# NERFED: lower prot levels, less diamond armor
+armor-items:
+  IRON_HELMET:
+    chance: 14
+    enchantments:
+      PROTECTION: [1]
+  IRON_CHESTPLATE:
+    chance: 14
+    enchantments:
+      PROTECTION: [1]
+  IRON_LEGGINGS:
+    chance: 14
+    enchantments:
+      PROTECTION: [1]
+  IRON_BOOTS:
+    chance: 14
+    enchantments:
+      PROTECTION: [1]
+      FEATHER_FALLING: [2, 3]
+  DIAMOND_HELMET:
+    chance: 2
+    enchantments:
+      PROTECTION: [1]
+  DIAMOND_CHESTPLATE:
+    chance: 2
+    enchantments:
+      PROTECTION: [1]
+  DIAMOND_LEGGINGS:
+    chance: 2
+    enchantments:
+      PROTECTION: [1]
+  DIAMOND_BOOTS:
+    chance: 2
+    enchantments:
+      PROTECTION: [1]
+      FEATHER_FALLING: [2, 3]
+
+# ── Ranged ───────────────────────────────────────────────────────────────────
+ranged-items:
+  BOW:
+    chance: 13
+    enchantments:
+      POWER: [1, 2]
+  ARROW:
+    chance: 20
+    amounts: [8, 16, 32]
+  SPECTRAL_ARROW:
+    chance: 6
+    amounts: [4, 8, 16]
+
+# ── Utility ───────────────────────────────────────────────────────────────────
+# REMOVED: LAVA_BUCKET  — too powerful
+# Added: TNT, Chorus Fruit, Ender Pearl, Shield
+utility-items:
+  FISHING_ROD:
+    chance: 9
+    amounts: [1]
+  SHIELD:
+    chance: 8
+    amounts: [1]
+  WATER_BUCKET:
+    chance: 28
+    amounts: [1]
+  ENDER_PEARL:
+    chance: 8
+    amounts: [1, 2, 3,]
+  TNT:
+    chance: 4
+    amounts: [1, 2]
+  FLINT_AND_STEEL:
+    chance: 6
+    amounts: [1]
+  CHORUS_FRUIT:
+    chance: 8
+    amounts: [4, 8]
+  TOTEM_OF_UNDYING:
+    chance: 1
+    amounts: [1]
+
+# ── Special Items ────────────────────────────────────────────────────────────
+special-items:
+  WIND_CHARGE:
+    chance: 15
+    amounts: [16, 32]
+    bonus-only: false
+    early-boost: true
+  FIRE_CHARGE:
+    chance: 6
+    amounts: [4, 8]
+
+# ── Food Items ───────────────────────────────────────────────────────────────
+# NERFED golden apple amounts
+food-items:
+  GOLDEN_APPLE:
+    chance: 8
+    amounts: [2, 4, 6]
+  COOKED_BEEF:
+    chance: 16
+    amounts: [8, 16, 32]
+  COOKED_CHICKEN:
+    chance: 14
+    amounts: [8, 16, 24]
+  PUMPKIN_PIE:
+    chance: 12
+    amounts: [4, 8]
+
+# ── Rare Items ────────────────────────────────────────────────────────────────
+rare-items:
+  TRIDENT:
+    chance: 1
+    enchantments:
+      LOYALTY: [1]
+    alternate-enchantments:
+      RIPTIDE: [1, 2, 3]
+
+# ── Ultra Rare Combo ──────────────────────────────────────────────────────────
+# Gives ALL items in the list at once when triggered
+ultra-rare-items:
+  ghast-combo:
+    chance: 3
+    items:
+      - "HAPPY_GHAST_SPAWN_EGG"
+      - "LIME_HARNESS"

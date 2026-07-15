@@ -1,0 +1,39 @@
+# DG_LavaRise Arena Persistent Data
+# This file stores all arena setup data and survives server restarts
+# DO NOT EDIT MANUALLY unless you know what you're doing
+
+arena:
+  world: ""
+  minX: 0
+  maxX: 0
+  minY: 0
+  maxY: 0
+  minZ: 0
+  maxZ: 0
+
+border:
+  world: ""
+  pos1X: 0
+  pos1Y: 0
+  pos1Z: 0
+  pos2X: 0
+  pos2Y: 0
+  pos2Z: 0
+
+lavawand:
+  world: ""
+  x: 0.0
+  y: 0.0
+  z: 0.0
+
+center:
+  world: ""
+  x: 0.0
+  y: 0.0
+  z: 0.0
+  yaw: 0.0
+  pitch: 0.0
+
+merge:
+  mainWorld: ""
+  mergedWorld: ""

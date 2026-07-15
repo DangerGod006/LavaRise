@@ -1,0 +1,372 @@
+# ╔═══════════════════════════════════════════════════════════════════════════╗
+# ║                     DG_LavaRise Sound Configuration                       ║
+# ║                           Version: 2.0.0                                  ║
+# ║                          Author: DANGERxGOD                               ║
+# ╠═══════════════════════════════════════════════════════════════════════════╣
+# ║  Configure all sound effects used throughout the plugin                   ║
+# ║                                                                           ║
+# ║  Each sound has 3 settings:                                               ║
+# ║    sound  → Minecraft sound name (see list below)                         ║
+# ║    volume → How loud (0.0 - 2.0)                                          ║
+# ║    pitch  → How high/low (0.5 - 2.0)                                      ║
+# ║             0.5 = deep/slow | 1.0 = normal | 2.0 = high/fast              ║
+# ║                                                                           ║
+# ║  ┌──────────────────────────────────────────────────────────────────┐     ║
+# ║  │ Common Minecraft Sounds Reference:                               │     ║
+# ║  │                                                                  │     ║
+# ║  │ 🔔 Notification:                                                 │     ║
+# ║  │   BLOCK_NOTE_BLOCK_PLING    - Clean ping                         │     ║
+# ║  │   BLOCK_NOTE_BLOCK_BELL     - Bell ring                          │     ║
+# ║  │   BLOCK_NOTE_BLOCK_CHIME    - Soft chime                         │     ║
+# ║  │   BLOCK_NOTE_BLOCK_HAT      - Hi-hat tick                        │     ║
+# ║  │   BLOCK_NOTE_BLOCK_BASEDRUM - Bass drum                          │     ║
+# ║  │   UI_BUTTON_CLICK           - Simple click                       │     ║
+# ║  │                                                                  │     ║
+# ║  │ 🏆 Achievement:                                                  │     ║
+# ║  │   UI_TOAST_CHALLENGE_COMPLETE - Challenge complete               │     ║
+# ║  │   ENTITY_PLAYER_LEVELUP      - Level up                          │     ║
+# ║  │   ENTITY_EXPERIENCE_ORB_PICKUP - XP orb                          │     ║
+# ║  │                                                                  │     ║
+# ║  │ ⚔ Combat:                                                        │     ║
+# ║  │   ENTITY_BLAZE_SHOOT        - Fire blast                         │     ║
+# ║  │   ENTITY_LIGHTNING_BOLT_THUNDER - Thunder                        │     ║
+# ║  │   ENTITY_WITHER_SPAWN       - Wither spawn                       │     ║
+# ║  │   ENTITY_WITHER_DEATH       - Wither death                       │     ║
+# ║  │   ENTITY_WITHER_AMBIENT     - Wither ambient                     │     ║
+# ║  │   ENTITY_IRON_GOLEM_HURT    - Heavy impact                       │     ║
+# ║  │                                                                  │     ║
+# ║  │ 🐉 Epic/Boss:                                                    │     ║
+# ║  │   ENTITY_ENDER_DRAGON_GROWL - Dragon roar                        │     ║
+# ║  │   ENTITY_ENDER_DRAGON_DEATH - Dragon death                       │     ║
+# ║  │   BLOCK_END_PORTAL_SPAWN    - End portal                         │     ║
+# ║  │   ITEM_TOTEM_USE            - Totem activation                   │     ║
+# ║  │                                                                  │     ║
+# ║  │ 🔧 Utility:                                                      │     ║
+# ║  │   ENTITY_ENDERMAN_TELEPORT  - Teleport whoosh                    │     ║
+# ║  │   ENTITY_VILLAGER_NO        - Denied                             │     ║
+# ║  │   ENTITY_VILLAGER_YES       - Accepted                           │     ║
+# ║  │   BLOCK_ANVIL_USE           - Metallic clang                     │     ║
+# ║  │   BLOCK_BEACON_ACTIVATE     - Mystical activation                │     ║
+# ║  │   BLOCK_BEACON_DEACTIVATE   - Mystical deactivation              │     ║
+# ║  │   BLOCK_CHEST_OPEN          - Chest open                         │     ║
+# ║  │   BLOCK_ENDER_CHEST_OPEN    - Ender chest open                   │     ║
+# ║  │   ENTITY_ITEM_PICKUP        - Item pickup                        │     ║
+# ║  │   ITEM_BOOK_PAGE_TURN       - Page flip                          │     ║
+# ║  │   BLOCK_AMETHYST_BLOCK_CHIME - Crystal chime                     │     ║
+# ║  │                                                                  │     ║
+# ║  │ 🔥 Fire/Lava:                                                    │     ║
+# ║  │   BLOCK_LAVA_POP            - Lava pop                           │     ║
+# ║  │   BLOCK_LAVA_AMBIENT        - Lava ambient                       │     ║
+# ║  │   BLOCK_FIRE_AMBIENT        - Fire crackling                     │     ║
+# ║  │   ENTITY_BLAZE_AMBIENT      - Blaze hum                          │     ║
+# ║  │   ENTITY_GENERIC_BURN       - Burning                            │     ║
+# ║  └──────────────────────────────────────────────────────────────────┘     ║
+# ╚═══════════════════════════════════════════════════════════════════════════╝
+
+
+sounds:
+
+  # ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+  # ┃                      EVENT LIFECYCLE SOUNDS                           ┃
+  # ┃  Sounds played during major event state changes                       ┃
+  # ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+  # ┌─────────────────────────────────────────────────────────────────────────┐
+  # │ Event Start                                                             │
+  # │ Played to ALL players when the lava rise tournament begins              │
+  # │ Should be epic and attention-grabbing                                   │
+  # └─────────────────────────────────────────────────────────────────────────┘
+
+  event-start:
+    sound: "ENTITY_ENDER_DRAGON_GROWL"
+    volume: 1.0
+    pitch: 1.0
+
+  # ┌─────────────────────────────────────────────────────────────────────────┐
+  # │ Event Stop                                                              │
+  # │ Played to ALL players when the tournament ends                          │
+  # │ Should feel final and conclusive                                        │
+  # └─────────────────────────────────────────────────────────────────────────┘
+
+  event-stop:
+    sound: "ENTITY_WITHER_DEATH"
+    volume: 1.0
+    pitch: 1.0
+
+  # ┌─────────────────────────────────────────────────────────────────────────┐
+  # │ Event Pause                                                             │
+  # │ Played when admin pauses the tournament                                 │
+  # │ Low pitch = "slowing down" feeling                                      │
+  # └─────────────────────────────────────────────────────────────────────────┘
+
+  event-pause:
+    sound: "BLOCK_NOTE_BLOCK_PLING"
+    volume: 1.0
+    pitch: 0.5
+
+  # ┌─────────────────────────────────────────────────────────────────────────┐
+  # │ Event Unpause / Resume                                                  │
+  # │ Played when admin resumes a paused tournament                           │
+  # │ High pitch = "speeding up" / "back in action" feeling                   │
+  # └─────────────────────────────────────────────────────────────────────────┘
+
+  event-unpause:
+    sound: "BLOCK_NOTE_BLOCK_PLING"
+    volume: 1.0
+    pitch: 2.0
+
+
+  # ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+  # ┃                      COUNTDOWN SOUNDS                                 ┃
+  # ┃  Sounds played during the pre-game countdown sequence                 ┃
+  # ┃  Creates tension and excitement before the match starts               ┃
+  # ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+  # ┌─────────────────────────────────────────────────────────────────────────┐
+  # │ Countdown Tick                                                          │
+  # │ Played every second during the countdown                                │
+  # │ Should be subtle and rhythmic (like a clock ticking)                    │
+  # └─────────────────────────────────────────────────────────────────────────┘
+
+  countdown-tick:
+    sound: "BLOCK_NOTE_BLOCK_HAT"
+    volume: 0.6
+    pitch: 1.2
+
+  # ┌─────────────────────────────────────────────────────────────────────────┐
+  # │ Countdown Milestone                                                     │
+  # │ Played at important countdown marks (e.g. 30s, 15s)                     │
+  # │ Should be more noticeable than regular ticks                            │
+  # └─────────────────────────────────────────────────────────────────────────┘
+
+  countdown-milestone:
+    sound: "BLOCK_NOTE_BLOCK_BELL"
+    volume: 1.0
+    pitch: 1.0
+
+  # ┌─────────────────────────────────────────────────────────────────────────┐
+  # │ Countdown 10 Seconds                                                    │
+  # │ Played when 10 seconds remain - tension building                        │
+  # └─────────────────────────────────────────────────────────────────────────┘
+
+  countdown-10:
+    sound: "BLOCK_NOTE_BLOCK_PLING"
+    volume: 1.0
+    pitch: 1.5
+
+  # ┌─────────────────────────────────────────────────────────────────────────┐
+  # │ Countdown 5 Seconds                                                     │
+  # │ Played when 5 seconds remain - high urgency                             │
+  # └─────────────────────────────────────────────────────────────────────────┘
+
+  countdown-5:
+    sound: "BLOCK_NOTE_BLOCK_PLING"
+    volume: 1.0
+    pitch: 2.0
+
+  # ┌─────────────────────────────────────────────────────────────────────────┐
+  # │ Countdown Final (GO!)                                                   │
+  # │ Played at 0 seconds - match is starting NOW                             │
+  # │ Should be dramatic and impactful                                        │
+  # └─────────────────────────────────────────────────────────────────────────┘
+
+  countdown-final:
+    sound: "ENTITY_ENDER_DRAGON_GROWL"
+    volume: 1.0
+    pitch: 1.2
+
+
+  # ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+  # ┃                      COMBAT & DEATH SOUNDS                            ┃
+  # ┃  Sounds related to kills, deaths and eliminations                     ┃
+  # ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+  # ┌─────────────────────────────────────────────────────────────────────────┐
+  # │ Player Death                                                            │
+  # │ Played to ALL players when someone dies                                 │
+  # │ Thunder sound creates dramatic death announcement                       │
+  # └─────────────────────────────────────────────────────────────────────────┘
+
+  death:
+    sound: "ENTITY_LIGHTNING_BOLT_THUNDER"
+    volume: 0.8
+    pitch: 0.8
+
+  # ┌─────────────────────────────────────────────────────────────────────────┐
+  # │ Player Eliminated                                                       │
+  # │ Played when a player is force-eliminated by admin                       │
+  # │ Different from natural death to distinguish admin actions               │
+  # └─────────────────────────────────────────────────────────────────────────┘
+
+  player-eliminated:
+    sound: "ENTITY_WITHER_SPAWN"
+    volume: 0.5
+    pitch: 1.5
+
+  # ┌─────────────────────────────────────────────────────────────────────────┐
+  # │ Kill Reward                                                             │
+  # │ Played to the KILLER when they earn a kill reward                       │
+  # │ Should be satisfying and rewarding                                      │
+  # └─────────────────────────────────────────────────────────────────────────┘
+
+  kill-reward:
+    sound: "ENTITY_EXPERIENCE_ORB_PICKUP"
+    volume: 1.0
+    pitch: 1.5
+
+  # ┌─────────────────────────────────────────────────────────────────────────┐
+  # │ Speed Up                                                                │
+  # │ Played when lava speed increases                                        │
+  # │ Fire-themed sound matches the lava theme                                │
+  # └─────────────────────────────────────────────────────────────────────────┘
+
+  speed-up:
+    sound: "ENTITY_BLAZE_SHOOT"
+    volume: 1.0
+    pitch: 1.5
+
+
+  # ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+  # ┃                       LOBBY SOUNDS                                    ┃
+  # ┃  Sounds played during the lobby/waiting phase                         ┃
+  # ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+  # ┌─────────────────────────────────────────────────────────────────────────┐
+  # │ Lobby Join                                                              │
+  # │ Played when a player joins the tournament lobby                         │
+  # │ Welcoming and positive sounding                                         │
+  # └─────────────────────────────────────────────────────────────────────────┘
+
+  lobby-join:
+    sound: "ENTITY_PLAYER_LEVELUP"
+    volume: 0.7
+    pitch: 1.2
+
+  # ┌─────────────────────────────────────────────────────────────────────────┐
+  # │ Lobby Leave                                                             │
+  # │ Played when a player leaves the tournament lobby                        │
+  # │ Negative/denial sound to indicate departure                             │
+  # └─────────────────────────────────────────────────────────────────────────┘
+
+  lobby-leave:
+    sound: "ENTITY_VILLAGER_NO"
+    volume: 0.7
+    pitch: 1.0
+
+
+  # ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+  # ┃                      VICTORY SOUNDS                                   ┃
+  # ┃  Sounds played when a player wins the tournament                      ┃
+  # ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+  # ┌─────────────────────────────────────────────────────────────────────────┐
+  # │ Winner Announcement                                                     │
+  # │ Played to ALL players when the winner is declared                       │
+  # │ Should be triumphant and celebratory                                    │
+  # └─────────────────────────────────────────────────────────────────────────┘
+
+  winner:
+    sound: "UI_TOAST_CHALLENGE_COMPLETE"
+    volume: 1.0
+    pitch: 1.0
+
+
+  # ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+  # ┃                      WARNING SOUNDS                                   ┃
+  # ┃  Sounds played for time and proximity warnings                        ┃
+  # ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+  # ┌─────────────────────────────────────────────────────────────────────────┐
+  # │ Time Warning                                                            │
+  # │ Played when event time is running low                                   │
+  # │ Bell sound grabs attention for time-critical warnings                   │
+  # └─────────────────────────────────────────────────────────────────────────┘
+
+  time-warning:
+    sound: "BLOCK_NOTE_BLOCK_BELL"
+    volume: 1.0
+    pitch: 1.0
+
+  # ┌─────────────────────────────────────────────────────────────────────────┐
+  # │ Lava Proximity Warning (Normal)                                         │
+  # │ Played when player is within warning distance of lava                   │
+  # │ High pitch = urgent but not critical                                    │
+  # └─────────────────────────────────────────────────────────────────────────┘
+
+  proximity-warning:
+    sound: "BLOCK_NOTE_BLOCK_PLING"
+    volume: 0.8
+    pitch: 2.0
+
+  # ┌─────────────────────────────────────────────────────────────────────────┐
+  # │ Lava Proximity Warning (Critical)                                       │
+  # │ Played when player is VERY close to lava level                          │
+  # │ Low pitch = ominous, danger imminent                                    │
+  # └─────────────────────────────────────────────────────────────────────────┘
+
+  proximity-warning-close:
+    sound: "BLOCK_NOTE_BLOCK_PLING"
+    volume: 1.0
+    pitch: 0.5
+
+
+  # ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+  # ┃                      UTILITY SOUNDS                                   ┃
+  # ┃  Sounds for tools, spectating and arena management                    ┃
+  # ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+  # ┌─────────────────────────────────────────────────────────────────────────┐
+  # │ Wand Selection                                                          │
+  # │ Played when admin selects arena positions with the wand                 │
+  # │ Clean chime confirms the action                                         │
+  # └─────────────────────────────────────────────────────────────────────────┘
+
+  wand-select:
+    sound: "BLOCK_NOTE_BLOCK_CHIME"
+    volume: 1.0
+    pitch: 2.0
+
+  # ┌─────────────────────────────────────────────────────────────────────────┐
+  # │ Spectator Mode Enter                                                    │
+  # │ Played when a player enters spectator mode (after death)                │
+  # │ Teleport sound indicates transition to spectating                       │
+  # └─────────────────────────────────────────────────────────────────────────┘
+
+  spectator-enter:
+    sound: "ENTITY_ENDERMAN_TELEPORT"
+    volume: 0.5
+    pitch: 1.0
+
+
+  # ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+  # ┃                    BORDER SHRINK SOUNDS                               ┃
+  # ┃  Sounds played when the world border starts/stops shrinking           ┃
+  # ┃  (if border shrink feature is used)                                   ┃
+  # ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+  # ┌─────────────────────────────────────────────────────────────────────────┐
+  # │ Border Shrink Start                                                     │
+  # │ Played when the world border begins shrinking                           │
+  # │ Ominous wither sound creates pressure and urgency                       │
+  # └─────────────────────────────────────────────────────────────────────────┘
+
+  border-shrink-start:
+    sound: "ENTITY_WITHER_AMBIENT"
+    volume: 1.0
+    pitch: 0.8
+
+  # ┌─────────────────────────────────────────────────────────────────────────┐
+  # │ Border Shrink End                                                       │
+  # │ Played when the world border stops shrinking                            │
+  # │ Relief sound - border has reached its final size                        │
+  # └─────────────────────────────────────────────────────────────────────────┘
+
+  border-shrink-end:
+    sound: "ENTITY_ENDER_DRAGON_GROWL"
+    volume: 0.8
+    pitch: 1.2
+
+
+# ╔═══════════════════════════════════════════════════════════════════════════╗
+# ║                      END OF SOUND CONFIGURATION                           ║
+# ╚═══════════════════════════════════════════════════════════════════════════╝

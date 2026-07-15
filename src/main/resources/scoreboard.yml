@@ -1,0 +1,145 @@
+# ╔═══════════════════════════════════════════════════════════════════════════╗
+# ║                    DG_LavaRise Scoreboard Configuration                   ║
+# ║                           MiniMessage Support                             ║
+# ╠═══════════════════════════════════════════════════════════════════════════╣
+# ║  Supported Formats:                                                       ║
+# ║  • MiniMessage                                                            ║
+# ║  • Gradient Colors                                                        ║
+# ║  • HEX Colors                                                             ║
+# ║  • RGB Colors                                                             ║
+# ║                                                                           ║
+# ║  ═══════════════════════════════════════════════════════════════════════  ║
+# ║   AVAILABLE PLACEHOLDERS (Auto-detected & Always Enabled):                ║
+# ║  ═══════════════════════════════════════════════════════════════════════  ║
+# ║                                                                           ║
+# ║   BUILT-IN PLACEHOLDERS (Always Work):                                    ║
+# ║   {player}         - Player name                                          ║
+# ║   {lava_y}         - Current lava Y level                                 ║
+# ║   {time}           - Time remaining (formatted: Xm Xs)                    ║
+# ║   {alive}          - Alive player count                                   ║
+# ║   {speed}          - Current lava speed multiplier (number only)          ║
+# ║   {loot_next}      - Next loot drop time (formatted)                      ║
+# ║   {rank1_name}     - #1 killer name                                       ║
+# ║   {rank1_kills}    - #1 killer kills                                      ║
+# ║   {rank2_name}     - #2 killer name                                       ║
+# ║   {rank2_kills}    - #2 killer kills                                      ║
+# ║   {rank3_name}     - #3 killer name                                       ║
+# ║   {rank3_kills}    - #3 killer kills                                      ║
+# ║                                                                           ║
+# ║   PLACEHOLDERAPI PLACEHOLDERS (If PlaceholderAPI Installed):              ║
+# ║   %lavarise_player_name%           - Player name                          ║
+# ║   %lavarise_player_displayname%    - Player display name                  ║
+# ║   %lavarise_lava_y%                - Lava Y level                         ║
+# ║   %lavarise_lava_level%            - Lava Y level (alias)                 ║
+# ║   %lavarise_lava_speed%            - Lava speed (number)                  ║
+# ║   %lavarise_lava_speed_formatted%  - Lava speed with 'x' (e.g. 1.5x)     ║
+# ║   %lavarise_time_remaining%        - Time remaining (formatted)           ║
+# ║   %lavarise_time_remaining_ticks%  - Time remaining (ticks)               ║
+# ║   %lavarise_time_elapsed%          - Time elapsed (formatted)             ║
+# ║   %lavarise_time_elapsed_ticks%    - Time elapsed (ticks)                 ║
+# ║   %lavarise_alive_count%           - Alive players count                  ║
+# ║   %lavarise_alive_players%         - Alive players (alias)                ║
+# ║   %lavarise_spectator_count%       - Spectator count                      ║
+# ║   %lavarise_total_players%         - Total tracked players                ║
+# ║   %lavarise_total_tracked%         - Total tracked (alias)                ║
+# ║   %lavarise_player_kills%          - Current player kills                 ║
+# ║   %lavarise_player_deaths%         - Current player deaths                ║
+# ║   %lavarise_player_survival_time%  - Player survival time                 ║
+# ║   %lavarise_player_rank%           - Player rank by kills                 ║
+# ║   %lavarise_rank1_name%            - Top 1 player name                    ║
+# ║   %lavarise_rank1_kills%           - Top 1 player kills                   ║
+# ║   %lavarise_rank2_name%            - Top 2 player name                    ║
+# ║   %lavarise_rank2_kills%           - Top 2 player kills                   ║
+# ║   %lavarise_rank3_name%            - Top 3 player name                    ║
+# ║   %lavarise_rank3_kills%           - Top 3 player kills                   ║
+# ║   %lavarise_top1_name%             - Top 1 name (alias)                   ║
+# ║   %lavarise_top1_kills%            - Top 1 kills (alias)                  ║
+# ║   %lavarise_top2_name%             - Top 2 name (alias)                   ║
+# ║   %lavarise_top2_kills%            - Top 2 kills (alias)                  ║
+# ║   %lavarise_top3_name%             - Top 3 name (alias)                   ║
+# ║   %lavarise_top3_kills%            - Top 3 kills (alias)                  ║
+# ║   %lavarise_loot_next%             - Next loot time (formatted)           ║
+# ║   %lavarise_next_loot%             - Next loot (alias)                    ║
+# ║   %lavarise_loot_next_ticks%       - Next loot time (ticks)               ║
+# ║   %lavarise_next_loot_ticks%       - Next loot ticks (alias)              ║
+# ║   %lavarise_event_running%         - Event running (true/false)           ║
+# ║   %lavarise_event_paused%          - Event paused (true/false)            ║
+# ║   %lavarise_event_state%           - Event state text                     ║
+# ║   %lavarise_arena_name%            - Arena world name                     ║
+# ║   %lavarise_border_size%           - Border size                          ║
+# ║                                                                           ║
+# ║  ═══════════════════════════════════════════════════════════════════════  ║
+# ║   EXAMPLE USAGE:                                                          ║
+# ║  ═══════════════════════════════════════════════════════════════════════  ║
+# ║   Built-in:      "  🌋 Level: {lava_y}"                                   ║
+# ║   PlaceholderAPI: "  🌋 Level: %lavarise_lava_y%"                         ║
+# ║   Mixed:         "  {player} | Kills: %lavarise_player_kills%"            ║
+# ║                                                                           ║
+# ╚═══════════════════════════════════════════════════════════════════════════╝
+
+
+# ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+# ┃                           SCOREBOARD SETTINGS                             ┃
+# ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+scoreboard:
+
+  # ┌─────────────────────────────────────────────────────────────────────────┐
+  # │ General Settings                                                        │
+  # │ enabled: Turn scoreboard on/off                                         │
+  # │ update-interval-ticks: Refresh rate (20 ticks = 1 second)               │
+  # │ NOTE: PlaceholderAPI is auto-enabled if plugin is installed             │
+  # └─────────────────────────────────────────────────────────────────────────┘
+
+  enabled: false
+  update-interval-ticks: 10
+
+  # ┌─────────────────────────────────────────────────────────────────────────┐
+  # │ Scoreboard Title                                                        │
+  # │ Shown at the top of the sidebar                                         │
+  # │ MiniMessage gradients are supported                                     │
+  # └─────────────────────────────────────────────────────────────────────────┘
+
+  title: "<b><gradient:#FF6B35:#FF8C42:#FFA64D:#FFD700:#FFF176> LAVA RISE </gradient></b>"
+
+  # ┌─────────────────────────────────────────────────────────────────────────┐
+  # │ Scoreboard Lines                                                        │
+  # │ Displayed from top to bottom                                            │
+  # │ Use ("") for an empty spacer line                                       │
+  # │                                                                         │
+  # │ Note: Minecraft sidebar usually supports up to 15 visible lines         │
+  # │ This layout is kept exactly as Best Manner                              │
+  # └─────────────────────────────────────────────────────────────────────────┘
+
+  lines:
+    - ""
+    - " <gradient:#FFD700:#FFA64D:#FF8C42>☀</gradient> <gradient:#FFFFFF:#FFE0B2>{player}</gradient>"
+    - "<gradient:#FF6B35:#FFA64D:#FFD700:#FFA64D:#FF6B35>━━━━━━━━━━━━━━━━━━━━━━</gradient>"
+    - ""
+    - "  <gradient:#FFCC80:#FFB74D>🌋 ʟᴀᴠᴀ ʟᴇᴠᴇʟ</gradient>  <gradient:#FF3300:#DD1100>{lava_y}</gradient>"
+    - "  <gradient:#FFCC80:#FFB74D>⏱ ᴛɪᴍᴇ ʟᴇꜰᴛ</gradient>   <gradient:#FFEE44:#FFDD00>{time}</gradient>"
+    - "  <gradient:#FFCC80:#FFB74D>❤ ꜱᴜʀᴠɪᴠᴏʀꜱ</gradient>  <gradient:#66FF77:#44DD55>{alive}</gradient>"
+    - "  <gradient:#FFCC80:#FFB74D>⚡ ʟᴀᴠᴀ ꜱᴘᴇᴇᴅ</gradient> <gradient:#FF9922:#DD7700>{speed}x</gradient>"
+    - "  <gradient:#FFCC80:#FFB74D>📦 ɴᴇxᴛ ʟᴏᴏᴛ</gradient>  <gradient:#66CCFF:#4499DD>{loot_next}</gradient>"
+    - ""
+    - "<gradient:#FF6B35:#FFA64D:#FFD700:#FFA64D:#FF6B35>━━━━━━━━━━━━━━━━━━━━━━</gradient>"
+    - ""
+    - "  <b><gradient:#FFD700:#FFC200>🥇</gradient></b> <gradient:#FFF8E1:#FFE0B2>{rank1_name}</gradient> <gradient:#FFD700:#CC9900>» {rank1_kills}☠</gradient>"
+    - "  <b><gradient:#BDBDBD:#9E9E9E>🥈</gradient></b> <gradient:#FFF8E1:#FFE0B2>{rank2_name}</gradient> <gradient:#BDBDBD:#888888>» {rank2_kills}☠</gradient>"
+    - "  <b><gradient:#CD7F32:#A0622A>🥉</gradient></b> <gradient:#FFF8E1:#FFE0B2>{rank3_name}</gradient> <gradient:#CD7F32:#885518>» {rank3_kills}☠</gradient>"
+    - ""
+    - "  <gradient:#FF6B35:#FFA64D:#FFD700:#FFF176>🗡 ʀɪꜱᴇ ᴏʀ ʙᴜʀɴ 🗡</gradient>"
+
+  # ┌─────────────────────────────────────────────────────────────────────────┐
+  # │ Paused State Line                                                       │
+  # │ Appended below the scoreboard when the event is paused                  │
+  # └─────────────────────────────────────────────────────────────────────────┘
+
+  paused-line: " <b><gradient:#FFD700:#FFA64D:#FF6B35>⏸ LavaRise PAUSED</gradient></b>"
+
+  # ┌─────────────────────────────────────────────────────────────────────────┐
+  # │ Empty Rank Fallback                                                     │
+  # │ Shown when a top rank slot has no player yet                            │
+  # └─────────────────────────────────────────────────────────────────────────┘
+
+  rank-empty: " <gradient:#555555:#333333>#{rank} ----</gradient>"

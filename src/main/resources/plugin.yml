@@ -1,0 +1,36 @@
+name: DG_LavaRise
+version: '1.0.0'
+main: com.d4nger.lavarise.DGLavaRise
+api-version: '1.21'
+author: D4NGER
+description: Premium Tournament Lava Rise Event Plugin
+softdepend: [DG_Chat, LuckPerms, PlaceholderAPI, Vault]
+commands:
+  lavarise:
+    description: Main LavaRise command
+    usage: /lavarise <subcommand>
+    aliases: [lr]
+  unbanall:
+    description: Unban all banned LavaRise players
+    usage: /unbanall
+  help:
+    description: Show LavaRise help menu
+    usage: /help
+    aliases: [lavahelp, lavarise-help, lr-help]
+  leaderboard:
+    description: Open tournament leaderboard
+    usage: /leaderboard
+    aliases: [lb, top]
+permissions:
+  lavarise.admin:
+    description: Full admin access
+    default: op
+  lavarise.play:
+    description: Player access
+    default: true
+  lavarise.help:
+    description: Access to help command
+    default: true
+  lavarise.spectator.bypass:
+    description: Bypass spectator border/world enforcement (not given to op by default)
+    default: false

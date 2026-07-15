@@ -1,0 +1,498 @@
+# ╔═══════════════════════════════════════════════════════════════════════════╗
+# ║                        DG_LavaRise Configuration                          ║
+# ║                           Version: 2.0.0                                  ║
+# ║                          Author: DANGERxDEV                               ║
+# ╠═══════════════════════════════════════════════════════════════════════════╣
+# ║  Premium Tournament Lava Rise Plugin                                      ║
+# ║  Supports: MiniMessage, Gradient, HEX, RGB                                ║
+# ╚═══════════════════════════════════════════════════════════════════════════╝
+
+
+# ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+# ┃                          ARENA SETTINGS                                   ┃
+# ┃  Configure the arena selection wand item and display name                 ┃
+# ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+arena:
+
+  # ┌─────────────────────────────────────────────────────────────────────────┐
+  # │ Wand Item                                                               │
+  # │ The item players use to select arena corners                            │
+  # │ Left-Click = Position 1 | Right-Click = Position 2                      │
+  # └─────────────────────────────────────────────────────────────────────────┘
+
+  wand-item: BLAZE_ROD
+  wand-name: "<b><gradient:#FF6B35:#FF8C42:#FFD700>ᴀʀᴇɴᴀ ᴡᴀɴᴅ</gradient></b>"
+
+
+# ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+# ┃                           MAP SYSTEM                                      ┃
+# ┃  Upload your map zip to: plugins/DG_LavaRise/maps/map.zip                 ┃
+# ┃  Then run /lr mapcreate to load it                                        ┃
+# ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+map:
+
+  # ┌─────────────────────────────────────────────────────────────────────────┐
+  # │ World name for the loaded map                                           │
+  # └─────────────────────────────────────────────────────────────────────────┘
+
+  world-name: "lr_map"
+
+  # ┌─────────────────────────────────────────────────────────────────────────┐
+  # │ Path to the map zip file (leave empty if not using zip maps)            │
+  # └─────────────────────────────────────────────────────────────────────────┘
+
+  zip-path: ""
+
+
+# ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+# ┃                        REVIVE LOCATION                                    ┃
+# ┃  Default coordinates used when lava hasn't reached default Y level        ┃
+# ┃  Players who die will respawn at these coordinates                        ┃
+# ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+revive:
+  default-x: 65
+  default-y: 73
+  default-z: 97
+
+
+# ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+# ┃                         BORDER SETTINGS                                   ┃
+# ┃  Maximum world border size for the tournament arena                       ┃
+# ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+border:
+  max-size: 1000
+
+
+# ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+# ┃                        EVENT DEFAULTS                                     ┃
+# ┃  Core event settings: duration, speed, countdown, effects                 ┃
+# ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+event:
+
+  # ┌─────────────────────────────────────────────────────────────────────────┐
+  # │ Duration & Speed                                                        │
+  # │ default-duration: How long the event lasts (e.g. 25m, 1h, 30m)          │
+  # │ default-multiplier: Starting lava speed (1.0 = normal)                  │
+  # └─────────────────────────────────────────────────────────────────────────┘
+
+  default-duration: "25m"
+  default-multiplier: 1.0
+
+  # ┌─────────────────────────────────────────────────────────────────────────┐
+  # │ Lava Fill Performance                                                   │
+  # │ blocks-per-tick-batch: How many blocks to fill per tick batch           │
+  # │ fill-delay-ticks: Delay between each fill batch (lower = faster)        │
+  # │ Recommended: 256 blocks / 1 tick for smooth performance                 │
+  # └─────────────────────────────────────────────────────────────────────────┘
+
+  blocks-per-tick-batch: 256
+  fill-delay-ticks: 1
+
+  # ┌─────────────────────────────────────────────────────────────────────────┐
+  # │ Countdown Settings                                                      │
+  # │ countdown-seconds: Default countdown before event starts                │
+  # │ countdown-min/max: Allowed range for /lavarise start <time>             │
+  # └─────────────────────────────────────────────────────────────────────────┘
+
+  countdown-seconds: 30
+  countdown-min-seconds: 30
+  countdown-max-seconds: 300
+
+  # ┌─────────────────────────────────────────────────────────────────────────┐
+  # │ Match Settings                                                          │
+  # │ new-join-match: Allow players to join during a running match            │
+  # │ enhanced-effects: Enable particle effects and visual enhancements       │
+  # │ fireworks-enabled: Enable fireworks on special events                   │
+  # │ auto-reset: Automatically reset arena & teleport spectators to center   │
+  # └─────────────────────────────────────────────────────────────────────────┘
+
+  new-join-match: true
+  enhanced-effects: true
+  fireworks-enabled: true
+  auto-reset: true
+
+
+# ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+# ┃                        ECONOMY / KILL REWARDS                             ┃
+# ┃  Configure money rewards for kills during the tournament                  ┃
+# ┃  Requires Vault + an economy plugin (e.g. EssentialsX)                    ┃
+# ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+economy:
+
+  # ┌─────────────────────────────────────────────────────────────────────────┐
+  # │ Enable/Disable economy integration                                      │
+  # │ Set to true if you want players to earn money for kills                 │
+  # └─────────────────────────────────────────────────────────────────────────┘
+
+  enabled: false
+
+  # ┌─────────────────────────────────────────────────────────────────────────┐
+  # │ Reward Settings                                                         │
+  # │ kill-money: Amount given per kill                                       │
+  # │ money-symbol: Currency symbol shown in messages                         │
+  # └─────────────────────────────────────────────────────────────────────────┘
+
+  kill-money: 10
+  money-symbol: "₹"
+
+  # ┌─────────────────────────────────────────────────────────────────────────┐
+  # │ ActionBar Display                                                       │
+  # │ Shows kill reward in actionbar for specified duration                   │
+  # │ action-bar-duration-ticks: How long to show (20 ticks = 1 second)       │
+  # └─────────────────────────────────────────────────────────────────────────┘
+
+  action-bar-duration-ticks: 40
+  kill-actionbar: " <b><gradient:#55FF55:#29FF06:#00CC00>+{symbol}{money}</gradient></b> <dark_gray>┃</dark_gray> <gradient:#AAAAAA:#CCCCCC>ᴋɪʟʟꜱ:</gradient> <white>{kills}</white> <dark_gray>┃</dark_gray> <gradient:#AAAAAA:#CCCCCC>ᴛᴏᴛᴀʟ:</gradient> <gradient:#FFD700:#FFA500>{symbol}{total}</gradient>"
+
+
+# ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+# ┃                          LOBBY SETTINGS                                   ┃
+# ┃  Configure the pre-game lobby behavior                                    ┃
+# ┃  Players wait here before tournament starts                               ┃
+# ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+lobby:
+
+  # ┌─────────────────────────────────────────────────────────────────────────┐
+  # │ Player Limits                                                           │
+  # │ max-players: Maximum players allowed in the lobby                       │
+  # └─────────────────────────────────────────────────────────────────────────┘
+
+  max-players: 100
+
+  # ┌─────────────────────────────────────────────────────────────────────────┐
+  # │ Movement Restrictions                                                   │
+  # │ allow-jump: Allow jumping in lobby                                      │
+  # │ freeze-xz: Prevent horizontal movement (X/Z axis)                       │
+  # └─────────────────────────────────────────────────────────────────────────┘
+
+  allow-jump: true
+  freeze-xz: true
+
+  # ┌─────────────────────────────────────────────────────────────────────────┐
+  # │ Protection Settings                                                     │
+  # │ Keeps players safe while waiting in the lobby                           │
+  # └─────────────────────────────────────────────────────────────────────────┘
+
+  protection-enabled: true
+  protect-from-all-damage: true
+  prevent-item-pickup: true
+  clear-inventory-on-join: true
+  auto-survival-gamemode: true
+
+  # ┌─────────────────────────────────────────────────────────────────────────┐
+  # │ Visual Effects                                                          │
+  # │ join-particle-effect: Show particles when player joins lobby            │
+  # │ particle-effect-type: Type of particle                                  │
+  # │   Options: PORTAL, END_ROD, FLAME, SOUL_FIRE_FLAME,                     │
+  # │            ENCHANT, HEART, TOTEM_OF_UNDYING, SMOKE                      │
+  # └─────────────────────────────────────────────────────────────────────────┘
+
+  join-particle-effect: true
+  particle-effect-type: "PORTAL"
+
+  # ┌─────────────────────────────────────────────────────────────────────────┐
+  # │ Lobby Protection Message                                                │
+  # └─────────────────────────────────────────────────────────────────────────┘
+
+  protection-enabled-message: "<gradient:#55FF55:#29FF06>✔ ʟᴏʙʙʏ ᴍᴏᴅᴇ ᴀᴄᴛɪᴠᴇ!</gradient> <gradient:#AAAAAA:#CCCCCC>ʏᴏᴜ ᴀʀᴇ ꜱᴀꜰᴇ.</gradient>"
+
+
+# ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+# ┃                       FLIGHT RESTRICTIONS                                 ┃
+# ┃  Prevent players from flying too high during the tournament               ┃
+# ┃  Useful to keep players within the arena bounds                           ┃
+# ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+flight:
+
+  # ┌─────────────────────────────────────────────────────────────────────────┐
+  # │ Enable/Disable flight restrictions                                      │
+  # └─────────────────────────────────────────────────────────────────────────┘
+
+  enabled: false
+
+  # ┌─────────────────────────────────────────────────────────────────────────┐
+  # │ Height Limits                                                           │
+  # │ max-height: Maximum Y level players can fly to                          │
+  # │ warning-distance: Blocks below max to start showing warnings            │
+  # └─────────────────────────────────────────────────────────────────────────┘
+
+  max-height: 256
+  warning-distance: 15
+
+  # ┌─────────────────────────────────────────────────────────────────────────┐
+  # │ Warning Messages                                                        │
+  # └─────────────────────────────────────────────────────────────────────────┘
+
+  warning-message: "<b><gradient:#FF4444:#FF0000>⚠ ᴡᴀʀɴɪɴɢ: ᴀᴘᴘʀᴏᴀᴄʜɪɴɢ ꜰʟɪɢʜᴛ ʟɪᴍɪᴛ!</gradient></b>"
+  limit-message: "<b><gradient:#FF4444:#FF0000:#CC0000>✘ ᴄᴀɴɴᴏᴛ ꜰʟʏ ʜɪɢʜᴇʀ ᴛʜᴀɴ ʏ:{height}!</gradient></b>"
+
+
+# ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+# ┃                        DEATH BEHAVIOR                                     ┃
+# ┃  What happens when a player dies in the tournament                        ┃
+# ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+death:
+
+  # ┌─────────────────────────────────────────────────────────────────────────┐
+  # │ Ban on Death                                                            │
+  # │ ban-on-death: true = Kick player on death | false = Spectator mode      │
+  # └─────────────────────────────────────────────────────────────────────────┘
+
+  ban-on-death: false
+
+  # ┌─────────────────────────────────────────────────────────────────────────┐
+  # │ Kick Message (shown when player is kicked after death)                  │
+  # └─────────────────────────────────────────────────────────────────────────┘
+
+  ban-kick-message: "<b><gradient:#FF0000:#FF4400:#CC0000>☠ ʏᴏᴜ ʜᴀᴠᴇ ʙᴇᴇɴ ᴇʟɪᴍɪɴᴀᴛᴇᴅ ꜰʀᴏᴍ ᴛʜᴇ ʟᴀᴠᴀ ʀɪꜱᴇ ᴛᴏᴜʀɴᴀᴍᴇɴᴛ!</gradient></b>"
+
+
+# ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+# ┃                        WINNER SETTINGS                                    ┃
+# ┃  Visual celebration effects for the tournament winner                     ┃
+# ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+winner:
+
+  # ┌─────────────────────────────────────────────────────────────────────────┐
+  # │ Firework Celebration                                                    │
+  # │ fireworks: Enable/disable fireworks on win                              │
+  # │ firework-count: Number of fireworks launched                            │
+  # └─────────────────────────────────────────────────────────────────────────┘
+
+  fireworks: true
+  firework-count: 20
+
+
+# ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+# ┃                          GLOW SETTINGS                                   ┃
+# ┃  Configure glow color switch speed for lobby and countdown phases         ┃
+# ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+glow:
+  enabled: true
+  color-mode: "rainbow"
+  fixed-color: "aqua"
+
+  # ┌─────────────────────────────────────────────────────────────────────────┐
+  # │ switch-interval-seconds: How fast glow color switches between players   │
+  # │ Lower = faster switching | Higher = slower switching                    │
+  # │ 0.25 = very fast | 0.75 = default | 2 = slow                           │
+  # │ Can also be changed live with: /lr glow timer <seconds>                 │
+  # └─────────────────────────────────────────────────────────────────────────┘
+
+  switch-interval-seconds: 0.75
+
+
+# ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+# ┃  Configure the tournament leaderboard GUI appearance                      ┃
+# ┃  Shows player heads ranked by kills and survival time                     ┃
+# ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+gui:
+  leaderboard:
+
+    # ┌─────────────────────────────────────────────────────────────────────────┐
+    # │ GUI Title & Layout                                                      │
+    # │ rows: Number of rows in the GUI (1-6)                                   │
+    # └─────────────────────────────────────────────────────────────────────────┘
+
+    title: "<b><gradient:#FFD700:#FF8C42:#FF6B35:#FF3333>🏆 ᴛᴏᴜʀɴᴀᴍᴇɴᴛ ʟᴇᴀᴅᴇʀʙᴏᴀʀᴅ</gradient></b>"
+    rows: 6
+
+    # ┌─────────────────────────────────────────────────────────────────────────┐
+    # │ Border & Fill Glass                                                     │
+    # │ Decorative glass panes around the GUI edges                             │
+    # └─────────────────────────────────────────────────────────────────────────┘
+
+    border-glass: BLACK_STAINED_GLASS_PANE
+    border-name: " "
+    fill-glass: GRAY_STAINED_GLASS_PANE
+    fill-name: " "
+
+    # ┌─────────────────────────────────────────────────────────────────────────┐
+    # │ Navigation Buttons                                                      │
+    # └─────────────────────────────────────────────────────────────────────────┘
+
+    next-page-item: ARROW
+    next-page-name: "<gradient:#55FF55:#29FF06>ɴᴇxᴛ ᴘᴀɢᴇ →</gradient>"
+    next-page-slot: 53
+
+    prev-page-item: ARROW
+    prev-page-name: "<gradient:#FF6666:#FF3333>← ᴘʀᴇᴠɪᴏᴜꜱ ᴘᴀɢᴇ</gradient>"
+    prev-page-slot: 45
+
+    page-info-item: BOOK
+    page-info-name: "<gradient:#FFD700:#FFA500>ᴘᴀɢᴇ {current}/{total}</gradient>"
+    page-info-slot: 49
+
+    close-item: BARRIER
+    close-name: "<gradient:#FF4444:#CC0000>ᴄʟᴏꜱᴇ</gradient>"
+    close-slot: 48
+
+    stats-item: NETHER_STAR
+    stats-name: "<b><gradient:#FFD700:#FFA500:#FF8C00>ᴛᴏᴜʀɴᴀᴍᴇɴᴛ ꜱᴛᴀᴛꜱ</gradient></b>"
+    stats-slot: 4
+
+    # ┌─────────────────────────────────────────────────────────────────────────┐
+    # │ Rank Display Names                                                      │
+    # │ How each ranked player's head is displayed                              │
+    # └─────────────────────────────────────────────────────────────────────────┘
+
+    rank-1-name: "<b><gradient:#FFD700:#FFAA00:#FFD700>🥇 #1 {player}</gradient></b>"
+    rank-2-name: "<b><gradient:#C0C0C0:#E0E0E0:#C0C0C0>🥈 #2 {player}</gradient></b>"
+    rank-3-name: "<b><gradient:#CD853F:#DEB887:#CD853F>🥉 #3 {player}</gradient></b>"
+    rank-default-name: "<gradient:#AAAAAA:#CCCCCC>#{rank} {player}</gradient>"
+
+    # ┌─────────────────────────────────────────────────────────────────────────┐
+    # │ Player Head Lore                                                        │
+    # │ Information shown when hovering over a player's head                    │
+    # │                                                                         │
+    # │ Placeholders:                                                           │
+    # │   {rank}   - Player's rank position                                     │
+    # │   {kills}  - Total kills                                                │
+    # │   {symbol} - Currency symbol                                            │
+    # │   {money}  - Money earned                                               │
+    # │   {time}   - Survival time                                              │
+    # └─────────────────────────────────────────────────────────────────────────┘
+
+    head-lore:
+      - ""
+      - " <b><gradient:#FFD700:#FFA500:#FF8C00>ᴛᴏᴜʀɴᴀᴍᴇɴᴛ ꜱᴛᴀᴛꜱ</gradient></b>"
+      - " <gradient:#555555:#333333>▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬</gradient>"
+      - ""
+      - " <gradient:#AAAAAA:#CCCCCC>ʀᴀɴᴋ:</gradient> <white>#{rank}</white>"
+      - " <gradient:#AAAAAA:#CCCCCC>ᴋɪʟʟꜱ:</gradient> <gradient:#FF4444:#FF0000>{kills}</gradient>"
+      - " <gradient:#AAAAAA:#CCCCCC>ᴍᴏɴᴇʏ:</gradient> <b><gradient:#55FF55:#29FF06>{symbol}{money}</gradient></b>"
+      - " <gradient:#AAAAAA:#CCCCCC>ꜱᴜʀᴠɪᴠᴇᴅ:</gradient> <gradient:#55BBFF:#3399FF>{time}</gradient>"
+      - ""
+      - " <gradient:#555555:#333333>▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬</gradient>"
+      - ""
+
+  # ┌─────────────────────────────────────────────────────────────────────────┐
+  # │ GUI Sound Effects                                                       │
+  # │ Sounds played during various GUI interactions                           │
+  # │                                                                         │
+  # │ Common Sounds:                                                          │
+  # │   BLOCK_ENDER_CHEST_OPEN    - Deep chest open                           │
+  # │   ENTITY_EXPERIENCE_ORB_PICKUP - XP orb pickup                          │
+  # │   BLOCK_GLASS_BREAK         - Glass breaking                            │
+  # │   ITEM_BOOK_PAGE_TURN       - Page turning                              │
+  # │   BLOCK_WOODEN_DOOR_CLOSE   - Door closing                              │
+  # │   BLOCK_NOTE_BLOCK_CHIME    - Bell chime                                │
+  # │   UI_BUTTON_CLICK           - Simple click                              │
+  # └─────────────────────────────────────────────────────────────────────────┘
+
+  sounds:
+    gui-open: "BLOCK_ENDER_CHEST_OPEN"
+    gui-open-volume: 0.5
+    gui-open-pitch: 1.2
+    head-click: "ENTITY_EXPERIENCE_ORB_PICKUP"
+    head-click-volume: 0.5
+    head-click-pitch: 1.8
+    glass-click: "BLOCK_GLASS_BREAK"
+    glass-click-volume: 0.3
+    glass-click-pitch: 2.0
+    page-turn: "ITEM_BOOK_PAGE_TURN"
+    page-turn-volume: 0.5
+    page-turn-pitch: 1.0
+    close-click: "BLOCK_WOODEN_DOOR_CLOSE"
+    close-click-volume: 0.5
+    close-click-pitch: 1.5
+    stats-click: "BLOCK_NOTE_BLOCK_CHIME"
+    stats-click-volume: 0.5
+    stats-click-pitch: 2.0
+
+
+# ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+# ┃                     LAVA PROXIMITY WARNING                                ┃
+# ┃  Warns players when they are dangerously close to the lava level          ┃
+# ┃  Uses actionbar messages and sound effects                                ┃
+# ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+proximity-warning:
+
+  # ┌─────────────────────────────────────────────────────────────────────────┐
+  # │ Enable/Disable proximity warnings                                       │
+  # └─────────────────────────────────────────────────────────────────────────┘
+
+  enabled: true
+
+  # ┌─────────────────────────────────────────────────────────────────────────┐
+  # │ Distance Settings                                                       │
+  # │ distance: Blocks above lava to start warning                            │
+  # │ very-close-distance: Blocks above lava for critical warning             │
+  # │ check-interval-ticks: How often to check (20 ticks = 1 second)          │
+  # │ cooldown-ticks: Minimum time between warnings                           │
+  # └─────────────────────────────────────────────────────────────────────────┘
+
+  distance: 5
+  very-close-distance: 2
+  check-interval-ticks: 10
+  cooldown-ticks: 20
+
+  # ┌─────────────────────────────────────────────────────────────────────────┐
+  # │ Warning Messages                                                        │
+  # │ Shown in actionbar when player is near lava level                       │
+  # └─────────────────────────────────────────────────────────────────────────┘
+
+  actionbar-message: "<b><gradient:#FF4444:#FF0000:#CC0000>⚠ ᴡᴀʀɴɪɴɢ: ʟᴀᴠᴀ ɪꜱ ᴄʟᴏꜱᴇ! ⚠</gradient></b>"
+  actionbar-very-close: "<b><gradient:#FF0000:#CC0000:#880000>⚠ ʟᴀᴠᴀ ʀɪɢʜᴛ ʙᴇʟᴏᴡ ʏᴏᴜ! ᴍᴏᴠᴇ ᴜᴘ! ⚠</gradient></b>"
+
+  # ┌─────────────────────────────────────────────────────────────────────────┐
+  # │ Warning Sounds                                                          │
+  # │ Different sounds for normal and critical proximity                      │
+  # └─────────────────────────────────────────────────────────────────────────┘
+
+  sound: "BLOCK_NOTE_BLOCK_PLING"
+  sound-volume: 0.8
+  sound-pitch: 2.0
+  very-close-sound: "BLOCK_NOTE_BLOCK_PLING"
+  very-close-sound-volume: 1.0
+  very-close-sound-pitch: 0.5
+
+
+# ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+# ┃                      PERFORMANCE SETTINGS                                 ┃
+# ┃  Fine-tune server performance during tournaments                          ┃
+# ┃  Adjust these based on your server hardware and arena size                ┃
+# ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+performance:
+
+  # ┌─────────────────────────────────────────────────────────────────────────┐
+  # │ Map Snapshot                                                            │
+  # │ Takes a full snapshot of the arena before match starts                  │
+  # │ Used for exact arena reset after tournament ends                        │
+  # │                                                                         │
+  # │ ⚠ Turn OFF if match start is lagging on very large arenas               │
+  # └─────────────────────────────────────────────────────────────────────────┘
+
+  snapshot-enabled: true
+
+  # ┌─────────────────────────────────────────────────────────────────────────┐
+  # │ Chunk Processing                                                        │
+  # │ chunks-per-tick: Chunk columns processed per tick during lava fill      │
+  # │   Higher = faster fill but more potential lag                           │
+  # │   Recommended: 4-8 for 1000x1000 border                                 │
+  # │                                                                         │
+  # │ chunk-batch-size: Blocks processed per batch during arena reset         │
+  # │   Higher = faster reset but more lag during reset phase                 │
+  # └─────────────────────────────────────────────────────────────────────────┘
+
+  chunks-per-tick: 4
+  chunk-batch-size: 512
+
+
+# ╔═══════════════════════════════════════════════════════════════════════════╗
+# ║                      END OF CONFIGURATION                                 ║
+# ╚═══════════════════════════════════════════════════════════════════════════╝
